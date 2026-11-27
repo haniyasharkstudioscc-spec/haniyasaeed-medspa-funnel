@@ -1,0 +1,95 @@
+/* Inquiry Problem Section — Responsive Editorial Flow */
+.gap-section {
+  position: relative;
+  background: linear-gradient(180deg, var(--warm-beige) 0%, rgba(217, 182, 166, 0.16) 50%, var(--warm-beige) 100%);
+  padding: 4.5rem 0;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .gap-section {
+    padding: 6.5rem 0;
+  }
+}
+
+.gap-editorial-container {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* 3-Point Editorial Flow Layout */
+.gap-flow-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.85rem;
+  margin-top: 2.75rem;
+  position: relative;
+}
+
+@media (min-width: 840px) {
+  .gap-flow-layout {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.25rem;
+    margin-top: 3.5rem;
+  }
+}
+
+.gap-flow-item {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: 1.15rem;
+  border-left: 2px solid rgba(99, 43, 58, 0.2);
+  transition: var(--transition-smooth);
+}
+
+.gap-flow-item:hover {
+  border-left-color: var(--burgundy);
+}
+
+.gap-flow-item:nth-child(2) {
+  border-left-color: rgba(163, 184, 204, 0.45);
+}
+
+.gap-flow-item:nth-child(2):hover {
+  border-left-color: var(--dusty-blue-dark);
+}
+
+.gap-flow-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.95rem;
+}
+
+.gap-flow-number {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--burgundy);
+  line-height: 1;
+}
+
+.gap-flow-item:nth-child(2) .gap-flow-number {
+  color: var(--dusty-blue-dark);
+}
+
+.gap-flow-icon {
+  color: var(--burgundy-light);
+  display: flex;
+  align-items: center;
+}
+
+.gap-flow-title {
+  font-size: clamp(1.22rem, 4.5vw, 1.4rem);
+  font-weight: 500;
+  color: var(--burgundy);
+  margin-bottom: 0.5rem;
+  line-height: 1.25;
+}
+
+.gap-flow-desc {
+  font-size: 0.94rem;
+  color: var(--text-body);
+  line-height: 1.6;
+}

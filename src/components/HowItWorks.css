@@ -1,0 +1,186 @@
+/* How It Works Section — Fully Responsive Process Timeline */
+.how-it-works-section {
+  position: relative;
+  background-color: var(--warm-beige);
+  padding: 4.5rem 0;
+}
+
+@media (min-width: 768px) {
+  .how-it-works-section {
+    padding: 6.5rem 0;
+  }
+}
+
+.process-timeline-container {
+  position: relative;
+  max-width: 1080px;
+  margin: 2.75rem auto 0 auto;
+}
+
+@media (min-width: 768px) {
+  .process-timeline-container {
+    margin-top: 3.5rem;
+  }
+}
+
+/* Horizontal connecting process line across desktop */
+.process-track-line {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .process-track-line {
+    display: block;
+    position: absolute;
+    top: 24px;
+    left: 8%;
+    right: 8%;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      rgba(99, 43, 58, 0.2) 0%,
+      rgba(163, 184, 204, 0.7) 40%,
+      rgba(99, 43, 58, 0.7) 70%,
+      rgba(163, 184, 204, 0.2) 100%
+    );
+    z-index: 1;
+  }
+}
+
+.process-timeline-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Mobile connected vertical track */
+@media (max-width: 599px) {
+  .process-timeline-grid {
+    gap: 1.65rem;
+    position: relative;
+    padding-left: 0.25rem;
+  }
+
+  .process-timeline-grid::before {
+    content: '';
+    position: absolute;
+    top: 24px;
+    bottom: 24px;
+    left: 23px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--burgundy) 0%, var(--dusty-blue-dark) 100%);
+    z-index: 1;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .process-timeline-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .process-timeline-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.process-step-node {
+  display: flex;
+  position: relative;
+  transition: var(--transition-smooth);
+}
+
+/* On mobile: row layout beside vertical track */
+@media (max-width: 599px) {
+  .process-step-node {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    gap: 1.15rem;
+    z-index: 2;
+  }
+}
+
+@media (min-width: 600px) {
+  .process-step-node {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+.process-step-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--warm-beige-surface);
+  border: 2px solid var(--burgundy);
+  color: var(--burgundy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(99, 43, 58, 0.1);
+  transition: var(--transition-smooth);
+  flex-shrink: 0;
+}
+
+@media (max-width: 599px) {
+  .process-step-circle {
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 600px) {
+  .process-step-circle {
+    width: 48px;
+    height: 48px;
+    font-size: 1.25rem;
+    margin-bottom: 1.35rem;
+  }
+}
+
+.process-step-node:nth-child(even) .process-step-circle {
+  border-color: var(--dusty-blue-dark);
+  color: var(--dusty-blue-dark);
+}
+
+.process-step-node:hover .process-step-circle {
+  transform: scale(1.12);
+  background: var(--burgundy);
+  color: var(--warm-beige);
+  border-color: var(--burgundy);
+}
+
+.process-step-node:nth-child(even):hover .process-step-circle {
+  background: var(--dusty-blue-dark);
+  color: var(--warm-beige);
+  border-color: var(--dusty-blue-dark);
+}
+
+.process-step-title {
+  font-size: clamp(1.2rem, 4vw, 1.35rem);
+  font-weight: 500;
+  color: var(--burgundy);
+  margin-bottom: 0.35rem;
+  line-height: 1.25;
+}
+
+.process-step-desc {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+@media (min-width: 600px) {
+  .process-step-desc {
+    max-width: 220px;
+  }
+}

@@ -1,0 +1,91 @@
+/* Footer Styles — Responsive Burgundy, Warm Beige & Dusty Blue */
+.site-footer {
+  background-color: var(--burgundy-deep);
+  color: var(--warm-beige);
+  padding: 2.25rem 0;
+  border-top: 1px solid rgba(163, 184, 204, 0.15);
+}
+
+@media (min-width: 768px) {
+  .site-footer {
+    padding: 2.75rem 0;
+  }
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.35rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .footer-inner {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+.footer-brand-title {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--warm-beige);
+  margin-bottom: 0.2rem;
+}
+
+.footer-brand-subtitle {
+  font-size: 0.82rem;
+  color: var(--dusty-blue);
+  letter-spacing: 0.03em;
+}
+
+.footer-social-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .footer-social-wrapper {
+    width: auto;
+  }
+}
+
+.footer-instagram-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 9999px;
+  background: rgba(163, 184, 204, 0.12);
+  border: 1px solid rgba(163, 184, 204, 0.28);
+  color: var(--warm-beige);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: var(--transition-fast);
+}
+
+@media (max-width: 480px) {
+  .footer-instagram-link {
+    width: 100%;
+    max-width: 260px;
+  }
+}
+
+.footer-instagram-link:hover {
+  background: var(--burgundy);
+  border-color: var(--dusty-blue);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.footer-copy {
+  font-size: 0.78rem;
+  color: rgba(246, 240, 231, 0.5);
+}
