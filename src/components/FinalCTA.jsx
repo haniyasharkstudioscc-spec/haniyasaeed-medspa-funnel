@@ -1,11 +1,11 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
-import { INSTAGRAM_DM_URL } from '../constants/config';
+import { getInstagramBookingUrl } from '../constants/config';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import './FinalCTA.css';
 
 export default function FinalCTA() {
   const [ctaRef, ctaRevealed] = useScrollReveal();
+  const bookingUrl = getInstagramBookingUrl('Booking');
 
   return (
     <section className="final-cta-section" id="cta">
@@ -14,26 +14,28 @@ export default function FinalCTA() {
           ref={ctaRef}
           className={`final-cta-content reveal-init ${ctaRevealed ? 'reveal-active' : ''}`}
         >
-          <h2 className="final-cta-heading">Ready to Turn Inquiries Into Booked Appointments?</h2>
+          {/* Subtle Ambient Backlight Glow */}
+          <div className="final-cta-ambient-glow" aria-hidden="true" />
+
+          <h2 className="final-cta-heading">Ready to Get Started?</h2>
           <p className="final-cta-supporting">
-            Let's build a dedicated, high-converting patient acquisition system tailored to your clinic.
+            Let's turn more patient inquiries into booked appointments.
           </p>
 
-          <div>
+          <div className="final-cta-button-container">
             <a
-              href={INSTAGRAM_DM_URL}
+              href={bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary btn-cta-final"
-              aria-label="Book a Free Strategy Call via Direct Message"
+              className="btn-primary btn-cta-booking"
+              aria-label="Direct message Booking on Instagram"
             >
-              <span>Book a Free Strategy Call</span>
-              <ArrowRight size={17} strokeWidth={2.4} />
+              Booking
             </a>
           </div>
 
           <p className="final-cta-caption">
-            Direct consultation setup via Instagram DM • Response within 24 hours
+            Direct Instagram DM conversation • Pre-filled for immediate response
           </p>
         </div>
       </div>

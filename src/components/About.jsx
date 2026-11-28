@@ -1,7 +1,7 @@
 import React from 'react';
 import { BRAND_INFO } from '../constants/config';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import haniyaPortrait from '../assets/haniya-portrait.png';
+import myPicture from '../assets/my-pic.jpeg';
 import './About.css';
 
 export default function About() {
@@ -30,14 +30,16 @@ export default function About() {
             </p>
           </div>
 
-          {/* Photograph Column: Second in DOM (5th on mobile, on the right on desktop) */}
+          {/* Photograph Column: Second in DOM (underneath text on mobile, on the right on desktop) */}
           <div className="about-portrait-wrapper">
             <div className="about-photo-frame">
               <img
-                src={haniyaPortrait}
+                src={myPicture}
                 alt="Haniya Saeed - Med Spa Marketing"
                 className="about-actual-photo"
+                loading="lazy"
               />
+              <div className="about-photo-glare" aria-hidden="true" />
             </div>
           </div>
         </div>

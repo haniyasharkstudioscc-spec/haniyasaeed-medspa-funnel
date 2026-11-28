@@ -1,5 +1,5 @@
 import React from 'react';
-import { INSTAGRAM_DM_URL, LINKEDIN_URL, WHATSAPP_URL, BRAND_INFO } from '../constants/config';
+import { INSTAGRAM_DM_URL, LINKEDIN_URL, BRAND_INFO } from '../constants/config';
 import './Footer.css';
 
 export default function Footer() {
@@ -13,34 +13,8 @@ export default function Footer() {
             <p className="footer-brand-subtitle">{BRAND_INFO.title}</p>
           </div>
 
-          {/* Social Links: Instagram, LinkedIn, WhatsApp */}
+          {/* Social Links: LinkedIn & Instagram ONLY (No WhatsApp, No Calendly) */}
           <div className="footer-social-wrapper">
-            <a
-              href={INSTAGRAM_DM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-social-link"
-              aria-label="Connect with Haniya Saeed on Instagram"
-              title="Instagram"
-            >
-              <svg
-                width="19"
-                height="19"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-              </svg>
-              <span className="footer-social-label">Instagram</span>
-            </a>
-
             <a
               href={LINKEDIN_URL}
               target="_blank"
@@ -68,16 +42,16 @@ export default function Footer() {
             </a>
 
             <a
-              href={WHATSAPP_URL}
+              href={INSTAGRAM_DM_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="footer-social-link"
-              aria-label="Chat with Haniya Saeed on WhatsApp"
-              title="WhatsApp"
+              aria-label="Connect with Haniya Saeed on Instagram"
+              title="Instagram"
             >
               <svg
-                width="19"
-                height="19"
+                width="18"
+                height="18"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -86,9 +60,11 @@ export default function Footer() {
                 strokeLinejoin="round"
                 aria-hidden="true"
               >
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
               </svg>
-              <span className="footer-social-label">WhatsApp</span>
+              <span className="footer-social-label">Instagram</span>
             </a>
           </div>
 

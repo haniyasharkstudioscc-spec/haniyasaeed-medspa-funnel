@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import './HowItWorks.css';
 
@@ -27,8 +27,24 @@ const steps = [
 
 export default function HowItWorks() {
   const [activeStep, setActiveStep] = useState(0);
+  const [isUserInteracting, setIsUserInteracting] = useState(false);
   const [headerRef, headerRevealed] = useScrollReveal();
   const [timelineRef, timelineRevealed] = useScrollReveal();
+
+  // Subtle automated progression across steps when revealed in viewport
+  useEffect(() => {
+    if (!timelineRevealed || isUserInteracting) return;
+    const timer = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % steps.length);
+    }, 3200);
+
+    return () => clearInterval(timer);
+  }, [timelineRevealed, isUserInteracting]);
+
+  const handleStepSelect = (index) => {
+    setIsUserInteracting(true);
+    setActiveStep(index);
+  };
 
   return (
     <section className="section-wrapper how-it-works-section" id="how-it-works">
@@ -67,8 +83,9 @@ export default function HowItWorks() {
                 <div
                   key={index}
                   className={`process-step-node reveal-delay-${index + 1} ${isActive ? 'step-active' : ''}`}
-                  onClick={() => setActiveStep(index)}
-                  onMouseEnter={() => setActiveStep(index)}
+                  onClick={() => handleStepSelect(index)}
+                  onMouseEnter={() => handleStepSelect(index)}
+                  onMouseLeave={() => setIsUserInteracting(false)}
                 >
                   <div className="process-step-circle">
                     {step.stepNumber}

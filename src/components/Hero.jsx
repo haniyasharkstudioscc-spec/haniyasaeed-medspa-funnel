@@ -21,6 +21,9 @@ export default function Hero() {
         <div className="hero-overlay-subtle" />
       </div>
 
+      {/* Subtle Ambient Floating Glow Behind Hero Content */}
+      <div className="hero-ambient-glow" aria-hidden="true" />
+
       <div className="container">
         <div className="hero-content">
           {/* Small, Elegant Niche Label */}
@@ -29,7 +32,7 @@ export default function Hero() {
             <span className="hero-niche-highlight">AESTHETIC CLINICS</span>
           </div>
 
-          {/* Main Headline */}
+          {/* Main Headline with Subtly Shimmering Accent */}
           <h1 className="hero-headline">
             Turn More Patient Inquiries Into{' '}
             <span className="hero-headline-highlight">Booked Appointments</span>
@@ -40,7 +43,7 @@ export default function Hero() {
             <span className="hero-promise-highlight">10–15 Qualified Patient Appointments in 30 Days</span>
           </p>
 
-          {/* Standalone Editorial Typography Positioning Statement (No artificial pills/badges) */}
+          {/* Standalone Editorial Typography Positioning Statement */}
           <div className="hero-positioning-standalone">
             <p className="hero-positioning-text">
               I fix the gap between inquiry and booking.
