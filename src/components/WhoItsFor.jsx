@@ -1,5 +1,4 @@
 import React from 'react';
-import { Check } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import './WhoItsFor.css';
 
@@ -30,12 +29,23 @@ export default function WhoItsFor() {
             </p>
           </div>
 
-          {/* Right Clean Checkmark Column (No Numbered Cards, Elegant Burgundy Checks) */}
+          {/* Right Clean Editorial Column (Minimal Beauty-Industry Line Symbols) */}
           <div className="who-checklist-column">
             {criteria.map((text, index) => (
               <div key={index} className="who-check-item">
                 <div className="who-check-icon" aria-hidden="true">
-                  <Check size={20} strokeWidth={2.6} />
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+                  </svg>
                 </div>
                 <div className="who-check-text">{text}</div>
               </div>

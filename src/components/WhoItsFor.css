@@ -1,8 +1,8 @@
-/* Who It's For Section — Clean Editorial Split Layout with Elegant Burgundy Checkmarks */
+/* Who It's For Section — Clean Editorial Split Layout with Elegant Aesthetic Line Symbols */
 .who-section {
   position: relative;
   background: 
-    radial-gradient(ellipse 70% 60% at 90% 20%, rgba(163, 184, 204, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 60% at 90% 20%, rgba(163, 184, 204, 0.2) 0%, transparent 60%),
     radial-gradient(ellipse 60% 50% at 10% 80%, rgba(217, 182, 166, 0.22) 0%, transparent 60%),
     var(--warm-beige);
   padding: 5.5rem 0;
@@ -68,14 +68,14 @@
   }
 }
 
-/* Individual Checkmark Item */
+/* Individual Item with Subtle Hover Depth */
 .who-check-item {
   display: flex;
   align-items: center;
   gap: 1.15rem;
-  padding: 1.25rem 1.5rem;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(99, 43, 58, 0.12);
+  padding: 1.25rem 1.6rem;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(163, 184, 204, 0.25);
   border-radius: 16px;
   box-shadow: 0 4px 18px rgba(99, 43, 58, 0.04);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -83,18 +83,19 @@
 
 .who-check-item:hover {
   background: #FFFFFF;
-  border-color: rgba(99, 43, 58, 0.28);
+  border-color: rgba(163, 184, 204, 0.6);
   transform: translateX(5px);
-  box-shadow: 0 8px 24px rgba(99, 43, 58, 0.08);
+  box-shadow: 0 10px 26px rgba(99, 43, 58, 0.07), 0 0 14px rgba(163, 184, 204, 0.2);
 }
 
-/* Elegant Burgundy Checkmark Icon Box */
+/* Elegant Minimal Med Spa Line Symbol */
 .who-check-icon {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: rgba(99, 43, 58, 0.1);
-  color: var(--burgundy);
+  background: rgba(163, 184, 204, 0.2);
+  color: var(--dusty-blue-dark);
+  border: 1px solid rgba(163, 184, 204, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -103,9 +104,10 @@
 }
 
 .who-check-item:hover .who-check-icon {
-  background: var(--burgundy);
-  color: var(--warm-beige);
-  transform: scale(1.1);
+  background: var(--dusty-blue-dark);
+  color: #FFFFFF;
+  border-color: var(--dusty-blue-dark);
+  transform: scale(1.1) rotate(15deg);
 }
 
 .who-check-text {

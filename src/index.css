@@ -7,6 +7,11 @@
   --burgundy-light: #7E3A4C;
   --burgundy-soft: rgba(99, 43, 58, 0.08);
 
+  --deep-plum: #382638;
+  --muted-mauve: #A77C88;
+  --warm-taupe: #B3A397;
+  --soft-beige: #E9DED2;
+
   --dusty-blue: #A3B8CC;
   --dusty-blue-dark: #587796;
   --dusty-blue-deep: #3D5873;
@@ -60,23 +65,21 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
-  background-color: var(--warm-beige);
-  color: var(--text-primary);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   font-family: var(--font-sans);
   background-color: var(--warm-beige);
   color: var(--text-body);
-  line-height: 1.65;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   position: relative;
   background-image: 
-    radial-gradient(circle at 10% 12%, rgba(163, 184, 204, 0.22) 0%, transparent 45%),
-    radial-gradient(circle at 90% 45%, rgba(217, 182, 166, 0.2) 0%, transparent 40%),
+    radial-gradient(circle at 10% 20%, rgba(163, 184, 204, 0.07) 0%, transparent 40%),
+    radial-gradient(circle at 90% 60%, rgba(217, 182, 166, 0.07) 0%, transparent 45%),
     radial-gradient(circle at 35% 85%, rgba(99, 43, 58, 0.05) 0%, transparent 50%);
   background-attachment: fixed;
 }

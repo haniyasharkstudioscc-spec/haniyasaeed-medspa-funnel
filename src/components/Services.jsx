@@ -10,24 +10,28 @@ const services = [
     description:
       'Research the clinic, its treatments, local market and competitors to identify relevant advertising opportunities.',
     icon: Search,
+    theme: 'card-theme-burgundy',
   },
   {
     title: 'Treatment-Specific Meta Ads',
     description:
       'Create and launch targeted Meta Ads built around the clinic’s treatments and offers.',
     icon: Megaphone,
+    theme: 'card-theme-burgundy',
   },
   {
     title: 'Personalized AI Follow-Ups',
     description:
       'Use personalized AI-powered follow-ups to respond to patient inquiries and move conversations towards bookings.',
     icon: Bot,
+    theme: 'card-theme-blue-accent', // Beautiful blue-accent feature card!
   },
   {
     title: 'Performance Tracking & Reporting',
     description:
       'Track campaign performance and provide weekly reports on inquiries and booked appointments.',
     icon: BarChart3,
+    theme: 'card-theme-burgundy',
   },
 ];
 
@@ -54,7 +58,7 @@ export default function Services() {
           </p>
         </div>
 
-        {/* 4 Equal-Size Burgundy Cards Grid (No Numbering, All Luxury Burgundy) */}
+        {/* 4 Equal-Size Cards Grid with Signature Blue Accent Card */}
         <div
           ref={gridRef}
           className={`services-grid-balanced reveal-init ${gridRevealed ? 'reveal-active' : ''}`}
@@ -63,7 +67,7 @@ export default function Services() {
             const Icon = service.icon;
             return (
               <TiltCard key={index} maxTilt={4} scale={1.015}>
-                <div className="service-card-balanced card-theme-burgundy">
+                <div className={`service-card-balanced ${service.theme}`}>
                   <div className="service-card-header">
                     <div className="service-icon-box">
                       <Icon size={22} strokeWidth={2.2} />
