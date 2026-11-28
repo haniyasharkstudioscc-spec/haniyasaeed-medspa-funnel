@@ -1,135 +1,136 @@
-/* Services Section — Responsive Balanced Editorial Cards */
+/* Services Section — Sophisticated Two-Tone Background with Alternating Burgundy & Blue Cards */
 .services-section {
   position: relative;
-  background-color: var(--warm-beige);
-  padding: 4.5rem 0;
+  /* Sophisticated transition from warm cream upper area to rich deep burgundy lower canvas */
+  background: 
+    radial-gradient(ellipse 70% 50% at 85% 90%, rgba(163, 184, 204, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 45% at 15% 75%, rgba(99, 43, 58, 0.35) 0%, transparent 60%),
+    linear-gradient(
+      180deg,
+      var(--warm-beige) 0%,
+      #F2EAE0 35%,
+      #421A26 80%,
+      var(--burgundy-deep) 100%
+    );
+  padding: 5rem 0 6.5rem 0;
+  overflow: hidden;
 }
 
 @media (min-width: 768px) {
   .services-section {
-    padding: 6.5rem 0;
+    padding: 7rem 0 8rem 0;
   }
 }
 
 .services-grid-balanced {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
-  max-width: 1100px;
+  gap: 1.5rem;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
 @media (min-width: 768px) {
   .services-grid-balanced {
     grid-template-columns: repeat(2, 1fr);
-    gap: 1.85rem;
+    gap: 2rem;
   }
 }
 
-/* Uniform, Balanced Editorial Cards */
+/* Base Card Structure — Equal In Size & Balanced */
 .service-card-balanced {
-  border-radius: 18px;
-  padding: 1.85rem 1.45rem;
+  border-radius: 22px;
+  padding: 2.25rem 2rem;
+  min-height: 260px;
   display: flex;
   flex-direction: column;
   position: relative;
-  box-shadow: var(--shadow-card);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.08);
   transition: var(--transition-smooth);
   overflow: hidden;
 }
 
-@media (min-width: 768px) {
+@media (max-width: 767px) {
   .service-card-balanced {
-    border-radius: 20px;
-    padding: 2.25rem 2rem;
-    min-height: 250px;
+    padding: 1.85rem 1.5rem;
+    min-height: auto;
   }
 }
 
-/* Card 1: Warm Beige & Dusty Blue accent */
-.card-theme-blue {
-  background: linear-gradient(155deg, #FFFFFF 0%, rgba(246, 240, 231, 0.95) 55%, rgba(163, 184, 204, 0.22) 100%);
-  border: 1px solid rgba(163, 184, 204, 0.5);
-}
+/* =========================================
+   ALTERNATING SCHEME:
+   Card 1: Burgundy (Warm Beige text)
+   Card 2: Dusty Blue (Deep Burgundy text)
+   Card 3: Burgundy (Warm Beige text)
+   Card 4: Dusty Blue (Deep Burgundy text)
+========================================= */
 
-.card-theme-blue .service-icon-box {
-  background: rgba(163, 184, 204, 0.2);
-  color: var(--dusty-blue-dark);
-  border: 1px solid rgba(163, 184, 204, 0.5);
-}
-
-.card-theme-blue .service-number {
-  color: var(--dusty-blue-dark);
-}
-
-/* Card 2: Signature Burgundy Card */
-.card-theme-burgundy {
-  background: linear-gradient(155deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
-  border: 1px solid rgba(217, 182, 166, 0.35);
+/* Burgundy Cards (Card 1 & Card 3) */
+.card-theme-burgundy-alt {
+  background: linear-gradient(150deg, #6E2F40 0%, var(--burgundy) 50%, var(--burgundy-dark) 100%);
+  border: 1px solid rgba(217, 182, 166, 0.45);
   color: var(--warm-beige);
 }
 
-.card-theme-burgundy .service-title {
+.card-theme-burgundy-alt .service-number {
+  color: var(--dusty-blue-light);
+}
+
+.card-theme-burgundy-alt .service-title {
   color: var(--warm-beige);
 }
 
-.card-theme-burgundy .service-description {
-  color: rgba(246, 240, 231, 0.9);
+.card-theme-burgundy-alt .service-description {
+  color: rgba(246, 240, 231, 0.94);
 }
 
-.card-theme-burgundy .service-icon-box {
+.card-theme-burgundy-alt .service-icon-box {
   background: rgba(217, 182, 166, 0.2);
-  color: var(--nude-pink);
+  color: var(--dusty-blue-light);
   border: 1px solid rgba(217, 182, 166, 0.4);
 }
 
-.card-theme-burgundy .service-number {
-  color: var(--nude-pink);
+/* Dusty Blue Cards (Card 2 & Card 4) */
+.card-theme-blue-alt {
+  background: linear-gradient(150deg, #B5C8DB 0%, var(--dusty-blue) 60%, #95ABC0 100%);
+  border: 1px solid rgba(99, 43, 58, 0.35);
+  color: var(--burgundy-deep);
+  box-shadow: 0 16px 36px rgba(35, 12, 18, 0.22);
 }
 
-/* Card 3: Nude Pink Soft Accent */
-.card-theme-nude {
-  background: linear-gradient(155deg, #FFFFFF 0%, rgba(246, 240, 231, 0.95) 55%, rgba(217, 182, 166, 0.3) 100%);
-  border: 1px solid rgba(217, 182, 166, 0.55);
-}
-
-.card-theme-nude .service-icon-box {
-  background: rgba(99, 43, 58, 0.08);
+.card-theme-blue-alt .service-number {
   color: var(--burgundy);
-  border: 1px solid rgba(99, 43, 58, 0.18);
+  opacity: 0.9;
 }
 
-.card-theme-nude .service-number {
+.card-theme-blue-alt .service-title {
+  color: #38121E;
+}
+
+.card-theme-blue-alt .service-description {
+  color: #381A22;
+  font-weight: 450;
+}
+
+.card-theme-blue-alt .service-icon-box {
+  background: rgba(99, 43, 58, 0.15);
   color: var(--burgundy);
-}
-
-/* Card 4: Light Dusty Blue Glass Accent */
-.card-theme-glass-blue {
-  background: linear-gradient(155deg, #FFFFFF 0%, rgba(246, 240, 231, 0.9) 50%, rgba(163, 184, 204, 0.28) 100%);
-  border: 1px solid rgba(163, 184, 204, 0.55);
-}
-
-.card-theme-glass-blue .service-icon-box {
-  background: rgba(99, 43, 58, 0.08);
-  color: var(--burgundy);
-  border: 1px solid rgba(99, 43, 58, 0.18);
-}
-
-.card-theme-glass-blue .service-number {
-  color: var(--burgundy);
+  border: 1px solid rgba(99, 43, 58, 0.3);
 }
 
 /* Hover effects */
 @media (hover: hover) {
   .tilt-card-wrapper:hover .service-card-balanced {
-    box-shadow: var(--shadow-card-hover);
-    border-color: var(--burgundy);
+    transform: translateY(-4px);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28);
   }
 
-  .card-theme-burgundy:hover {
+  .tilt-card-wrapper:hover .card-theme-burgundy-alt {
     border-color: var(--dusty-blue-light);
+  }
+
+  .tilt-card-wrapper:hover .card-theme-blue-alt {
+    border-color: var(--burgundy);
   }
 
   .tilt-card-wrapper:hover .service-icon-box {
@@ -141,44 +142,35 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.35rem;
 }
 
 .service-icon-box {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (min-width: 768px) {
-  .service-icon-box {
-    width: 48px;
-    height: 48px;
-  }
-}
-
 .service-number {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: 600;
   letter-spacing: 0.04em;
 }
 
 .service-title {
-  font-size: clamp(1.25rem, 4.5vw, 1.45rem);
+  font-size: clamp(1.3rem, 4.2vw, 1.55rem);
   font-weight: 500;
-  color: var(--burgundy);
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.65rem;
   line-height: 1.25;
 }
 
 .service-description {
-  font-size: 0.94rem;
-  line-height: 1.6;
-  color: var(--text-body);
+  font-size: 0.95rem;
+  line-height: 1.62;
   margin-top: auto;
 }

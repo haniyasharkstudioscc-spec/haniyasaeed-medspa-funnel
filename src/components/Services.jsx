@@ -11,7 +11,7 @@ const services = [
     description:
       'Research the clinic, its treatments, local market and competitors to identify relevant advertising opportunities.',
     icon: Search,
-    theme: 'card-theme-blue',
+    theme: 'card-theme-burgundy-alt', // Alternating: 1 = Burgundy
   },
   {
     number: '02',
@@ -19,7 +19,7 @@ const services = [
     description:
       'Create and launch targeted Meta Ads built around the clinic’s treatments and offers.',
     icon: Megaphone,
-    theme: 'card-theme-burgundy',
+    theme: 'card-theme-blue-alt', // Alternating: 2 = Dusty Blue
   },
   {
     number: '03',
@@ -27,7 +27,7 @@ const services = [
     description:
       'Use personalized AI-powered follow-ups to respond to patient inquiries and move conversations towards bookings.',
     icon: Bot,
-    theme: 'card-theme-nude',
+    theme: 'card-theme-burgundy-alt', // Alternating: 3 = Burgundy
   },
   {
     number: '04',
@@ -35,7 +35,7 @@ const services = [
     description:
       'Track campaign performance and provide weekly reports on inquiries and booked appointments.',
     icon: BarChart3,
-    theme: 'card-theme-glass-blue',
+    theme: 'card-theme-blue-alt', // Alternating: 4 = Dusty Blue
   },
 ];
 
@@ -46,12 +46,12 @@ export default function Services() {
   return (
     <section className="section-wrapper services-section" id="services">
       <div className="container">
-        {/* Section Header with highlighted words */}
+        {/* Section Header with Standout Eyebrow Label & Highlighted Words */}
         <div
           ref={headerRef}
           className={`section-header reveal-init ${headerRevealed ? 'reveal-active' : ''}`}
         >
-          <span className="editorial-eyebrow">Services</span>
+          <span className="editorial-eyebrow">SERVICES</span>
           <h2>
             A Better System From{' '}
             <span className="highlight-burgundy">Inquiry</span> to{' '}
@@ -62,7 +62,7 @@ export default function Services() {
           </p>
         </div>
 
-        {/* 4 Balanced Editorial Cards Grid with 3D Tilt */}
+        {/* 4 Alternating Cards Grid: Burgundy and Dusty Blue */}
         <div
           ref={gridRef}
           className={`services-grid-balanced reveal-init ${gridRevealed ? 'reveal-active' : ''}`}

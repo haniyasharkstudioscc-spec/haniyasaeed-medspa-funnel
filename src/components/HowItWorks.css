@@ -1,52 +1,71 @@
-/* How It Works Section — Fully Responsive Process Timeline */
+/* How It Works Section — Smooth Scroll-Animated Timeline & Interactive Steps */
 .how-it-works-section {
   position: relative;
   background-color: var(--warm-beige);
-  padding: 4.5rem 0;
+  padding: 5rem 0;
+  overflow: hidden;
 }
 
 @media (min-width: 768px) {
   .how-it-works-section {
-    padding: 6.5rem 0;
+    padding: 7rem 0;
   }
 }
 
 .process-timeline-container {
   position: relative;
   max-width: 1080px;
-  margin: 2.75rem auto 0 auto;
+  margin: 3rem auto 0 auto;
 }
 
 @media (min-width: 768px) {
   .process-timeline-container {
-    margin-top: 3.5rem;
+    margin-top: 4rem;
   }
 }
 
-/* Horizontal connecting process line across desktop */
-.process-track-line {
+/* =========================================
+   DESKTOP ANIMATED CONNECTING TRACK LINE
+========================================= */
+.process-track-wrapper-desktop {
   display: none;
 }
 
 @media (min-width: 900px) {
-  .process-track-line {
+  .process-track-wrapper-desktop {
     display: block;
     position: absolute;
     top: 24px;
-    left: 8%;
-    right: 8%;
-    height: 2px;
+    left: 9%;
+    right: 9%;
+    height: 3px;
+    background: rgba(99, 43, 58, 0.12);
+    border-radius: 9999px;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .process-track-fill {
+    height: 100%;
+    width: 0%;
     background: linear-gradient(
       90deg,
-      rgba(99, 43, 58, 0.2) 0%,
-      rgba(163, 184, 204, 0.7) 40%,
-      rgba(99, 43, 58, 0.7) 70%,
-      rgba(163, 184, 204, 0.2) 100%
+      var(--burgundy) 0%,
+      var(--dusty-blue-dark) 50%,
+      var(--burgundy) 100%
     );
-    z-index: 1;
+    border-radius: 9999px;
+    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal-active .process-track-fill {
+    width: 100%;
   }
 }
 
+/* =========================================
+   GRID & STEP NODES
+========================================= */
 .process-timeline-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -55,30 +74,48 @@
   z-index: 2;
 }
 
-/* Mobile connected vertical track */
+/* Mobile animated vertical track line */
 @media (max-width: 599px) {
   .process-timeline-grid {
-    gap: 1.65rem;
+    gap: 1.85rem;
     position: relative;
     padding-left: 0.25rem;
   }
 
-  .process-timeline-grid::before {
-    content: '';
+  .process-track-wrapper-mobile {
     position: absolute;
     top: 24px;
     bottom: 24px;
     left: 23px;
-    width: 2px;
-    background: linear-gradient(180deg, var(--burgundy) 0%, var(--dusty-blue-dark) 100%);
+    width: 3px;
+    background: rgba(99, 43, 58, 0.12);
+    border-radius: 9999px;
     z-index: 1;
+    overflow: hidden;
+  }
+
+  .process-track-fill-mobile {
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(
+      180deg,
+      var(--burgundy) 0%,
+      var(--dusty-blue-dark) 50%,
+      var(--burgundy) 100%
+    );
+    border-radius: 9999px;
+    transition: height 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal-active .process-track-fill-mobile {
+    height: 100%;
   }
 }
 
 @media (min-width: 600px) and (max-width: 899px) {
   .process-timeline-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
+    gap: 2.25rem;
   }
 }
 
@@ -92,16 +129,16 @@
 .process-step-node {
   display: flex;
   position: relative;
+  cursor: pointer;
   transition: var(--transition-smooth);
 }
 
-/* On mobile: row layout beside vertical track */
 @media (max-width: 599px) {
   .process-step-node {
     flex-direction: row;
     align-items: flex-start;
     text-align: left;
-    gap: 1.15rem;
+    gap: 1.25rem;
     z-index: 2;
   }
 }
@@ -114,9 +151,10 @@
   }
 }
 
+/* Step Circle Indicator */
 .process-step-circle {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   background: var(--warm-beige-surface);
   border: 2px solid var(--burgundy);
@@ -125,62 +163,60 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-serif);
-  font-size: 1.2rem;
-  font-weight: 600;
+  font-size: 1.25rem;
+  font-weight: 700;
   box-shadow: 0 4px 14px rgba(99, 43, 58, 0.1);
-  transition: var(--transition-smooth);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   flex-shrink: 0;
-}
-
-@media (max-width: 599px) {
-  .process-step-circle {
-    margin-bottom: 0;
-  }
 }
 
 @media (min-width: 600px) {
   .process-step-circle {
-    width: 48px;
-    height: 48px;
-    font-size: 1.25rem;
     margin-bottom: 1.35rem;
   }
 }
 
-.process-step-node:nth-child(even) .process-step-circle {
-  border-color: var(--dusty-blue-dark);
-  color: var(--dusty-blue-dark);
-}
-
-.process-step-node:hover .process-step-circle {
-  transform: scale(1.12);
+/* Active Step Styling */
+.process-step-node.step-active .process-step-circle {
   background: var(--burgundy);
   color: var(--warm-beige);
   border-color: var(--burgundy);
+  transform: scale(1.15);
+  box-shadow: 0 0 0 5px rgba(163, 184, 204, 0.4), 0 8px 20px rgba(99, 43, 58, 0.25);
 }
 
-.process-step-node:nth-child(even):hover .process-step-circle {
+.process-step-node:nth-child(even).step-active .process-step-circle {
   background: var(--dusty-blue-dark);
-  color: var(--warm-beige);
   border-color: var(--dusty-blue-dark);
+  box-shadow: 0 0 0 5px rgba(99, 43, 58, 0.2), 0 8px 20px rgba(88, 119, 150, 0.3);
+}
+
+.process-step-node:hover .process-step-circle {
+  transform: scale(1.1);
 }
 
 .process-step-title {
-  font-size: clamp(1.2rem, 4vw, 1.35rem);
+  font-size: clamp(1.2rem, 3.8vw, 1.4rem);
   font-weight: 500;
   color: var(--burgundy);
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.4rem;
   line-height: 1.25;
+  transition: color 0.25s ease;
+}
+
+.process-step-node.step-active .process-step-title {
+  color: var(--burgundy-dark);
+  font-weight: 600;
 }
 
 .process-step-desc {
-  font-size: 0.94rem;
-  line-height: 1.55;
+  font-size: 0.95rem;
+  line-height: 1.58;
   color: var(--text-body);
 }
 
 @media (min-width: 600px) {
   .process-step-desc {
-    max-width: 220px;
+    max-width: 230px;
   }
 }

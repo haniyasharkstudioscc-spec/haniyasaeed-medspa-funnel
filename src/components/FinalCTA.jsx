@@ -14,9 +14,9 @@ export default function FinalCTA() {
           ref={ctaRef}
           className={`final-cta-content reveal-init ${ctaRevealed ? 'reveal-active' : ''}`}
         >
-          <h2 className="final-cta-heading">Ready to Get Started?</h2>
+          <h2 className="final-cta-heading">Ready to Turn Inquiries Into Booked Appointments?</h2>
           <p className="final-cta-supporting">
-            Let's turn more patient inquiries into booked appointments.
+            Let's build a dedicated, high-converting patient acquisition system tailored to your clinic.
           </p>
 
           <div>
@@ -25,15 +25,15 @@ export default function FinalCTA() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary btn-cta-final"
-              aria-label="Get Started via Instagram Direct Message"
+              aria-label="Book a Free Strategy Call via Direct Message"
             >
-              <span>Get Started</span>
+              <span>Book a Free Strategy Call</span>
               <ArrowRight size={17} strokeWidth={2.4} />
             </a>
           </div>
 
           <p className="final-cta-caption">
-            Direct connection via Instagram DM
+            Direct consultation setup via Instagram DM • Response within 24 hours
           </p>
         </div>
       </div>

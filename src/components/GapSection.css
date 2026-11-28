@@ -1,19 +1,19 @@
-/* Inquiry Problem Section — Responsive Editorial Flow */
+/* The Gap Section — Elevated Editorial Flow with Distinct Visual Identity */
 .gap-section {
   position: relative;
-  background: linear-gradient(180deg, var(--warm-beige) 0%, rgba(217, 182, 166, 0.16) 50%, var(--warm-beige) 100%);
-  padding: 4.5rem 0;
+  background: linear-gradient(180deg, var(--warm-beige) 0%, rgba(217, 182, 166, 0.22) 50%, var(--warm-beige) 100%);
+  padding: 5rem 0;
   overflow: hidden;
 }
 
 @media (min-width: 768px) {
   .gap-section {
-    padding: 6.5rem 0;
+    padding: 7rem 0;
   }
 }
 
 .gap-editorial-container {
-  max-width: 1040px;
+  max-width: 1080px;
   margin: 0 auto;
 }
 
@@ -21,15 +21,15 @@
 .gap-flow-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.85rem;
+  gap: 1.5rem;
   margin-top: 2.75rem;
   position: relative;
 }
 
-@media (min-width: 840px) {
+@media (min-width: 860px) {
   .gap-flow-layout {
     grid-template-columns: repeat(3, 1fr);
-    gap: 2.25rem;
+    gap: 2rem;
     margin-top: 3.5rem;
   }
 }
@@ -38,34 +38,42 @@
   display: flex;
   flex-direction: column;
   position: relative;
-  padding-left: 1.15rem;
-  border-left: 2px solid rgba(99, 43, 58, 0.2);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(99, 43, 58, 0.14);
+  border-top: 3px solid var(--burgundy);
+  border-radius: 16px;
+  padding: 2.2rem 1.75rem;
+  box-shadow: 0 10px 28px rgba(99, 43, 58, 0.05);
   transition: var(--transition-smooth);
 }
 
 .gap-flow-item:hover {
-  border-left-color: var(--burgundy);
+  transform: translateY(-4px);
+  background: #FFFFFF;
+  border-color: rgba(99, 43, 58, 0.3);
+  border-top-color: var(--dusty-blue-dark);
+  box-shadow: 0 16px 36px rgba(99, 43, 58, 0.1);
 }
 
 .gap-flow-item:nth-child(2) {
-  border-left-color: rgba(163, 184, 204, 0.45);
+  border-top-color: var(--dusty-blue-dark);
 }
 
 .gap-flow-item:nth-child(2):hover {
-  border-left-color: var(--dusty-blue-dark);
+  border-top-color: var(--burgundy);
 }
 
 .gap-flow-indicator {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  margin-bottom: 0.95rem;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
 }
 
 .gap-flow-number {
   font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-size: 1.6rem;
+  font-weight: 700;
   color: var(--burgundy);
   line-height: 1;
 }
@@ -75,21 +83,43 @@
 }
 
 .gap-flow-icon {
-  color: var(--burgundy-light);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(99, 43, 58, 0.08);
+  color: var(--burgundy);
   display: flex;
   align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.gap-flow-item:nth-child(2) .gap-flow-icon {
+  background: rgba(163, 184, 204, 0.25);
+  color: var(--dusty-blue-dark);
+}
+
+.gap-flow-item:hover .gap-flow-icon {
+  transform: scale(1.1);
+  background: var(--burgundy);
+  color: var(--warm-beige);
+}
+
+.gap-flow-item:nth-child(2):hover .gap-flow-icon {
+  background: var(--dusty-blue-dark);
+  color: var(--warm-beige);
 }
 
 .gap-flow-title {
-  font-size: clamp(1.22rem, 4.5vw, 1.4rem);
+  font-size: clamp(1.28rem, 4vw, 1.45rem);
   font-weight: 500;
   color: var(--burgundy);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.65rem;
   line-height: 1.25;
 }
 
 .gap-flow-desc {
-  font-size: 0.94rem;
+  font-size: 0.95rem;
   color: var(--text-body);
-  line-height: 1.6;
+  line-height: 1.62;
 }

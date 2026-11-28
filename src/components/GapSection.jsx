@@ -34,12 +34,12 @@ export default function GapSection() {
   return (
     <section className="section-wrapper gap-section" id="the-gap">
       <div className="container gap-editorial-container">
-        {/* Section Header with highlighted words */}
+        {/* Section Header with Standout Eyebrow Label & Highlighted Words */}
         <div
           ref={headerRef}
           className={`section-header reveal-init ${headerRevealed ? 'reveal-active' : ''}`}
         >
-          <span className="editorial-eyebrow">The Gap</span>
+          <span className="editorial-eyebrow">THE GAP</span>
           <h2>
             Getting <span className="highlight-burgundy">Inquiries</span> Is Only the{' '}
             <span className="highlight-blue">First Step</span>
@@ -49,7 +49,7 @@ export default function GapSection() {
           </p>
         </div>
 
-        {/* 3-Point Editorial Flow Layout (Non-Card) */}
+        {/* 3-Point Diagnostic Architecture Layout */}
         <div
           ref={flowRef}
           className={`gap-flow-layout reveal-init ${flowRevealed ? 'reveal-active' : ''}`}
@@ -61,7 +61,7 @@ export default function GapSection() {
                 <div className="gap-flow-indicator">
                   <span className="gap-flow-number">{point.number}</span>
                   <div className="gap-flow-icon">
-                    <Icon size={18} strokeWidth={1.8} />
+                    <Icon size={20} strokeWidth={1.8} />
                   </div>
                 </div>
                 <h3 className="gap-flow-title">{point.title}</h3>

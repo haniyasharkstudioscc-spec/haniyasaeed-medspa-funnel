@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import './HowItWorks.css';
 
@@ -26,43 +26,60 @@ const steps = [
 ];
 
 export default function HowItWorks() {
+  const [activeStep, setActiveStep] = useState(0);
   const [headerRef, headerRevealed] = useScrollReveal();
   const [timelineRef, timelineRevealed] = useScrollReveal();
 
   return (
     <section className="section-wrapper how-it-works-section" id="how-it-works">
       <div className="container">
-        {/* Section Header */}
+        {/* Section Header with Standout Eyebrow Label */}
         <div
           ref={headerRef}
           className={`section-header reveal-init ${headerRevealed ? 'reveal-active' : ''}`}
         >
-          <span className="editorial-eyebrow">The Process</span>
+          <span className="editorial-eyebrow">THE PROCESS</span>
           <h2>From Patient Inquiry to Booked Appointment</h2>
           <p>
             A clear process connecting treatment-specific advertising with personalized patient follow-up.
           </p>
         </div>
 
-        {/* Connected Horizontal Timeline (1, 2, 3, 4) */}
+        {/* Connected Horizontal Timeline with Scroll Progress Animation */}
         <div
           ref={timelineRef}
           className={`process-timeline-container reveal-init ${timelineRevealed ? 'reveal-active' : ''}`}
         >
-          <div className="process-track-line" aria-hidden="true" />
+          {/* Desktop Animated Connecting Track */}
+          <div className="process-track-wrapper-desktop" aria-hidden="true">
+            <div className="process-track-fill" />
+          </div>
+
           <div className="process-timeline-grid">
-            {steps.map((step, index) => (
-              <div
-                key={index}
-                className={`process-step-node reveal-delay-${index + 1}`}
-              >
-                <div className="process-step-circle">
-                  {step.stepNumber}
+            {/* Mobile Animated Vertical Track */}
+            <div className="process-track-wrapper-mobile" aria-hidden="true">
+              <div className="process-track-fill-mobile" />
+            </div>
+
+            {steps.map((step, index) => {
+              const isActive = activeStep === index;
+              return (
+                <div
+                  key={index}
+                  className={`process-step-node reveal-delay-${index + 1} ${isActive ? 'step-active' : ''}`}
+                  onClick={() => setActiveStep(index)}
+                  onMouseEnter={() => setActiveStep(index)}
+                >
+                  <div className="process-step-circle">
+                    {step.stepNumber}
+                  </div>
+                  <div className="process-step-content">
+                    <h3 className="process-step-title">{step.title}</h3>
+                    <p className="process-step-desc">{step.description}</p>
+                  </div>
                 </div>
-                <h3 className="process-step-title">{step.title}</h3>
-                <p className="process-step-desc">{step.description}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
