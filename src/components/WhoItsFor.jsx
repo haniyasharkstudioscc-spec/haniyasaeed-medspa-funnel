@@ -4,21 +4,9 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 import './WhoItsFor.css';
 
 const qualifications = [
-  {
-    title: 'Established Med Spas and Aesthetic Clinics',
-    description:
-      'Verified physical clinic locations with registered medical practitioners and an active aesthetic treatment menu.',
-  },
-  {
-    title: 'Approximately $50K–$150K in Monthly Revenue',
-    description:
-      'Proven clinic operations with steady patient flow and room to comfortably accommodate 10–15 new consultations monthly.',
-  },
-  {
-    title: 'Existing Patient Base & Ad Investment Capacity',
-    description:
-      'Clinics with solid local reputation and the capacity to invest in dedicated treatment advertising and follow-up systems.',
-  },
+  'Established Med Spas & Aesthetic Clinics',
+  '$50K–$150K in Monthly Revenue',
+  'Existing Patient Base & Advertising Budget',
 ];
 
 export default function WhoItsFor() {
@@ -33,25 +21,24 @@ export default function WhoItsFor() {
         >
           {/* Left Text-Led Column */}
           <div className="who-editorial-lead">
-            <span className="editorial-eyebrow">Target Partnership</span>
+            <span className="editorial-eyebrow">WHO IT'S FOR</span>
             <h2>
               Is This the <span className="highlight-blue">Right Fit</span>?
             </h2>
             <p>
-              This service is designed specifically for established Med Spas and Aesthetic Clinics that are ready to turn more patient inquiries into booked consultations.
+              This service is designed for established Med Spas and Aesthetic Clinics ready to grow their booked consultations.
             </p>
           </div>
 
-          {/* Right Text-Led Editorial Points (Non-Card) */}
+          {/* Right Clean Editorial Checklist (No lengthy paragraphs, no oversized cards) */}
           <div className="who-points-list">
-            {qualifications.map((item, index) => (
+            {qualifications.map((point, index) => (
               <div key={index} className="who-point-row">
-                <div className="who-point-icon">
-                  <Check size={18} strokeWidth={2.4} />
+                <div className="who-point-icon" aria-hidden="true">
+                  <Check size={18} strokeWidth={2.6} />
                 </div>
                 <div className="who-point-content">
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
+                  <h3 className="who-point-title">{point}</h3>
                 </div>
               </div>
             ))}
