@@ -1,13 +1,13 @@
-/* Services Section — Luxury Burgundy Cards on Warm Transition Canvas */
+/* Services Section — Luxury Burgundy Cards with Dusty Blue Accents on Warm Canvas */
 .services-section {
   position: relative;
   background: 
-    radial-gradient(ellipse 70% 50% at 85% 90%, rgba(163, 184, 204, 0.16) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 45% at 15% 75%, rgba(99, 43, 58, 0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 50% at 85% 90%, rgba(163, 184, 204, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 45% at 15% 75%, rgba(217, 182, 166, 0.18) 0%, transparent 60%),
     linear-gradient(
       180deg,
       var(--warm-beige) 0%,
-      #F3ECE2 40%,
+      #F5EFE7 40%,
       #EFE6DC 100%
     );
   padding: 5.5rem 0 6.5rem 0;
@@ -36,7 +36,7 @@
   }
 }
 
-/* Base Card Structure — All Uniform Luxury Burgundy, Equal Height & Depth */
+/* Base Card Structure — All 4 Equal In Size & Refined Luxury Burgundy */
 .service-card-balanced {
   border-radius: 20px;
   padding: 2.25rem 2rem;
@@ -44,7 +44,7 @@
   display: flex;
   flex-direction: column;
   position: relative;
-  box-shadow: 0 12px 32px rgba(62, 22, 34, 0.18), 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 12px 32px rgba(62, 22, 34, 0.16), 0 2px 8px rgba(0, 0, 0, 0.06);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
 }
@@ -56,7 +56,7 @@
   }
 }
 
-/* All 4 Cards share the same refined Burgundy finish */
+/* All 4 Cards share the same refined Burgundy finish with Dusty Blue illumination */
 .card-theme-burgundy {
   background: linear-gradient(150deg, #6E2F40 0%, var(--burgundy) 55%, #3E1622 100%);
   border: 1px solid rgba(217, 182, 166, 0.4);
@@ -72,23 +72,24 @@
 }
 
 .card-theme-burgundy .service-icon-box {
-  background: rgba(217, 182, 166, 0.18);
+  background: rgba(163, 184, 204, 0.18);
   color: var(--dusty-blue-light);
-  border: 1px solid rgba(217, 182, 166, 0.35);
+  border: 1px solid rgba(163, 184, 204, 0.35);
 }
 
 /* Modern Hover Effects with Depth & Shadows */
 @media (hover: hover) {
   .tilt-card-wrapper:hover .service-card-balanced {
     transform: translateY(-5px);
-    border-color: rgba(163, 184, 204, 0.6);
-    box-shadow: 0 22px 48px rgba(35, 12, 18, 0.32), 0 0 24px rgba(217, 182, 166, 0.2);
+    border-color: rgba(163, 184, 204, 0.65);
+    box-shadow: 0 22px 48px rgba(35, 12, 18, 0.32), 0 0 24px rgba(163, 184, 204, 0.25);
   }
 
   .tilt-card-wrapper:hover .service-icon-box {
     transform: scale(1.08) rotate(-3deg);
-    background: rgba(163, 184, 204, 0.25);
+    background: rgba(163, 184, 204, 0.3);
     color: #FFFFFF;
+    border-color: var(--dusty-blue-light);
   }
 }
 
@@ -100,9 +101,9 @@
 }
 
 .service-icon-box {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
   display: flex;
   align-items: center;
   justify-content: center;

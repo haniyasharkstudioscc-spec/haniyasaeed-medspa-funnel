@@ -1,7 +1,13 @@
 /* How It Works Section — Connected 4-Step Linear Timeline (1 Row on Desktop/Laptop) */
 .how-it-works-section {
   position: relative;
-  background-color: var(--warm-beige);
+  background: linear-gradient(
+    180deg,
+    var(--warm-beige) 0%,
+    rgba(158, 169, 149, 0.1) 40%,
+    rgba(163, 184, 204, 0.12) 80%,
+    var(--warm-beige) 100%
+  );
   padding: 5.5rem 0;
   overflow: hidden;
 }
