@@ -1,18 +1,16 @@
-/* Services Section — Sophisticated Two-Tone Background with Alternating Burgundy & Blue Cards */
+/* Services Section — Luxury Burgundy Cards on Warm Transition Canvas */
 .services-section {
   position: relative;
-  /* Sophisticated transition from warm cream upper area to rich deep burgundy lower canvas */
   background: 
-    radial-gradient(ellipse 70% 50% at 85% 90%, rgba(163, 184, 204, 0.18) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 45% at 15% 75%, rgba(99, 43, 58, 0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 85% 90%, rgba(163, 184, 204, 0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 45% at 15% 75%, rgba(99, 43, 58, 0.25) 0%, transparent 60%),
     linear-gradient(
       180deg,
       var(--warm-beige) 0%,
-      #F2EAE0 35%,
-      #421A26 80%,
-      var(--burgundy-deep) 100%
+      #F3ECE2 40%,
+      #EFE6DC 100%
     );
-  padding: 5rem 0 6.5rem 0;
+  padding: 5.5rem 0 6.5rem 0;
   overflow: hidden;
 }
 
@@ -33,19 +31,20 @@
 @media (min-width: 768px) {
   .services-grid-balanced {
     grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
+    gap: 1.85rem;
+    align-items: stretch;
   }
 }
 
-/* Base Card Structure — Equal In Size & Balanced */
+/* Base Card Structure — All Uniform Luxury Burgundy, Equal Height & Depth */
 .service-card-balanced {
-  border-radius: 22px;
+  border-radius: 20px;
   padding: 2.25rem 2rem;
-  min-height: 260px;
+  min-height: 240px;
   display: flex;
   flex-direction: column;
   position: relative;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 12px 32px rgba(62, 22, 34, 0.18), 0 2px 8px rgba(0, 0, 0, 0.08);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
 }
@@ -57,120 +56,69 @@
   }
 }
 
-/* =========================================
-   ALTERNATING SCHEME:
-   Card 1: Burgundy (Warm Beige text)
-   Card 2: Dusty Blue (Deep Burgundy text)
-   Card 3: Burgundy (Warm Beige text)
-   Card 4: Dusty Blue (Deep Burgundy text)
-========================================= */
-
-/* Burgundy Cards (Card 1 & Card 3) */
-.card-theme-burgundy-alt {
-  background: linear-gradient(150deg, #6E2F40 0%, var(--burgundy) 50%, var(--burgundy-dark) 100%);
-  border: 1px solid rgba(217, 182, 166, 0.45);
-  color: var(--warm-beige);
-}
-
-.card-theme-burgundy-alt .service-number {
-  color: var(--dusty-blue-light);
-}
-
-.card-theme-burgundy-alt .service-title {
-  color: var(--warm-beige);
-}
-
-.card-theme-burgundy-alt .service-description {
-  color: rgba(246, 240, 231, 0.94);
-}
-
-.card-theme-burgundy-alt .service-icon-box {
-  background: rgba(217, 182, 166, 0.2);
-  color: var(--dusty-blue-light);
+/* All 4 Cards share the same refined Burgundy finish */
+.card-theme-burgundy {
+  background: linear-gradient(150deg, #6E2F40 0%, var(--burgundy) 55%, #3E1622 100%);
   border: 1px solid rgba(217, 182, 166, 0.4);
+  color: var(--warm-beige);
 }
 
-/* Dusty Blue Cards (Card 2 & Card 4) */
-.card-theme-blue-alt {
-  background: linear-gradient(150deg, #B5C8DB 0%, var(--dusty-blue) 60%, #95ABC0 100%);
-  border: 1px solid rgba(99, 43, 58, 0.35);
-  color: var(--burgundy-deep);
-  box-shadow: 0 16px 36px rgba(35, 12, 18, 0.22);
+.card-theme-burgundy .service-title {
+  color: #FFFFFF;
 }
 
-.card-theme-blue-alt .service-number {
-  color: var(--burgundy);
-  opacity: 0.9;
+.card-theme-burgundy .service-description {
+  color: rgba(246, 240, 231, 0.92);
 }
 
-.card-theme-blue-alt .service-title {
-  color: #38121E;
+.card-theme-burgundy .service-icon-box {
+  background: rgba(217, 182, 166, 0.18);
+  color: var(--dusty-blue-light);
+  border: 1px solid rgba(217, 182, 166, 0.35);
 }
 
-.card-theme-blue-alt .service-description {
-  color: #381A22;
-  font-weight: 450;
-}
-
-.card-theme-blue-alt .service-icon-box {
-  background: rgba(99, 43, 58, 0.15);
-  color: var(--burgundy);
-  border: 1px solid rgba(99, 43, 58, 0.3);
-}
-
-/* Hover effects with luminous micro-interactions */
+/* Modern Hover Effects with Depth & Shadows */
 @media (hover: hover) {
   .tilt-card-wrapper:hover .service-card-balanced {
     transform: translateY(-5px);
-  }
-
-  .tilt-card-wrapper:hover .card-theme-burgundy-alt {
-    border-color: var(--dusty-blue-light);
-    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.38), 0 0 24px rgba(217, 182, 166, 0.2);
-  }
-
-  .tilt-card-wrapper:hover .card-theme-blue-alt {
-    border-color: var(--burgundy);
-    box-shadow: 0 24px 50px rgba(35, 12, 18, 0.35), 0 0 24px rgba(163, 184, 204, 0.35);
+    border-color: rgba(163, 184, 204, 0.6);
+    box-shadow: 0 22px 48px rgba(35, 12, 18, 0.32), 0 0 24px rgba(217, 182, 166, 0.2);
   }
 
   .tilt-card-wrapper:hover .service-icon-box {
-    transform: scale(1.1) rotate(-3deg);
+    transform: scale(1.08) rotate(-3deg);
+    background: rgba(163, 184, 204, 0.25);
+    color: #FFFFFF;
   }
 }
 
 .service-card-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.35rem;
+  justify-content: flex-start;
+  margin-bottom: 1.25rem;
 }
 
 .service-icon-box {
-  width: 48px;
-  height: 48px;
-  border-radius: 13px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.service-number {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .service-title {
-  font-size: clamp(1.3rem, 4.2vw, 1.55rem);
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 4vw, 1.55rem);
   font-weight: 500;
   margin-bottom: 0.65rem;
   line-height: 1.25;
 }
 
 .service-description {
+  font-family: var(--font-sans);
   font-size: 0.95rem;
   line-height: 1.62;
   margin-top: auto;

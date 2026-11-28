@@ -6,36 +6,28 @@ import './Services.css';
 
 const services = [
   {
-    number: '01',
     title: 'Clinic & Competitor Research',
     description:
       'Research the clinic, its treatments, local market and competitors to identify relevant advertising opportunities.',
     icon: Search,
-    theme: 'card-theme-burgundy-alt', // Alternating: 1 = Burgundy
   },
   {
-    number: '02',
     title: 'Treatment-Specific Meta Ads',
     description:
       'Create and launch targeted Meta Ads built around the clinic’s treatments and offers.',
     icon: Megaphone,
-    theme: 'card-theme-blue-alt', // Alternating: 2 = Dusty Blue
   },
   {
-    number: '03',
     title: 'Personalized AI Follow-Ups',
     description:
       'Use personalized AI-powered follow-ups to respond to patient inquiries and move conversations towards bookings.',
     icon: Bot,
-    theme: 'card-theme-burgundy-alt', // Alternating: 3 = Burgundy
   },
   {
-    number: '04',
     title: 'Performance Tracking & Reporting',
     description:
       'Track campaign performance and provide weekly reports on inquiries and booked appointments.',
     icon: BarChart3,
-    theme: 'card-theme-blue-alt', // Alternating: 4 = Dusty Blue
   },
 ];
 
@@ -62,7 +54,7 @@ export default function Services() {
           </p>
         </div>
 
-        {/* 4 Alternating Cards Grid: Burgundy and Dusty Blue */}
+        {/* 4 Equal-Size Burgundy Cards Grid (No Numbering, All Luxury Burgundy) */}
         <div
           ref={gridRef}
           className={`services-grid-balanced reveal-init ${gridRevealed ? 'reveal-active' : ''}`}
@@ -70,13 +62,12 @@ export default function Services() {
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
-              <TiltCard key={index} maxTilt={5} scale={1.015}>
-                <div className={`service-card-balanced ${service.theme}`}>
+              <TiltCard key={index} maxTilt={4} scale={1.015}>
+                <div className="service-card-balanced card-theme-burgundy">
                   <div className="service-card-header">
                     <div className="service-icon-box">
-                      <Icon size={22} strokeWidth={1.8} />
+                      <Icon size={22} strokeWidth={2.2} />
                     </div>
-                    <span className="service-number">{service.number}</span>
                   </div>
                   <h3 className="service-title">{service.title}</h3>
                   <p className="service-description">{service.description}</p>
