@@ -1,3 +1,4 @@
+
 # Haniya Saeed — Premium Med Spa Marketing Funnel Page
 
 A high-converting, luxury, responsive single-page marketing funnel built for **Haniya Saeed** (Med Spa Marketing). Designed with a Burgundy, Dusty Blue and Warm Beige visual identity tailored for established Med Spas and Aesthetic Clinics generating $50K–$150K monthly revenue.
