@@ -4,22 +4,22 @@ import './HowItWorks.css';
 
 const steps = [
   {
-    stepNumber: '1',
+    number: '01',
     title: 'Research',
     description: 'Understand the clinic and its treatments.',
   },
   {
-    stepNumber: '2',
+    number: '02',
     title: 'Launch',
     description: 'Create and launch treatment-specific Meta Ads.',
   },
   {
-    stepNumber: '3',
+    number: '03',
     title: 'Follow Up',
     description: 'Use personalized AI-powered follow-ups.',
   },
   {
-    stepNumber: '4',
+    number: '04',
     title: 'Track',
     description: 'Monitor inquiries and booked appointments.',
   },
@@ -31,7 +31,6 @@ export default function HowItWorks() {
   const [headerRef, headerRevealed] = useScrollReveal();
   const [timelineRef, timelineRevealed] = useScrollReveal();
 
-  // Subtle automated progression across steps when revealed in viewport
   useEffect(() => {
     if (!timelineRevealed || isUserInteracting) return;
     const timer = setInterval(() => {
@@ -49,7 +48,7 @@ export default function HowItWorks() {
   return (
     <section className="section-wrapper how-it-works-section" id="how-it-works">
       <div className="container">
-        {/* Section Header with Standout Eyebrow Label */}
+        {/* Section Header */}
         <div
           ref={headerRef}
           className={`section-header reveal-init ${headerRevealed ? 'reveal-active' : ''}`}
@@ -61,18 +60,18 @@ export default function HowItWorks() {
           </p>
         </div>
 
-        {/* Connected Horizontal Timeline with Scroll Progress Animation */}
+        {/* Timeline Container: 1 Row on Desktop, Vertical on Mobile */}
         <div
           ref={timelineRef}
           className={`process-timeline-container reveal-init ${timelineRevealed ? 'reveal-active' : ''}`}
         >
-          {/* Desktop Animated Connecting Track */}
+          {/* Desktop Connecting Track */}
           <div className="process-track-wrapper-desktop" aria-hidden="true">
             <div className="process-track-fill" />
           </div>
 
           <div className="process-timeline-grid">
-            {/* Mobile Animated Vertical Track */}
+            {/* Mobile Vertical Track Line */}
             <div className="process-track-wrapper-mobile" aria-hidden="true">
               <div className="process-track-fill-mobile" />
             </div>
@@ -82,16 +81,19 @@ export default function HowItWorks() {
               return (
                 <div
                   key={index}
-                  className={`process-step-node reveal-delay-${index + 1} ${isActive ? 'step-active' : ''}`}
+                  className={`process-step-node ${isActive ? 'step-active' : ''}`}
                   onClick={() => handleStepSelect(index)}
                   onMouseEnter={() => handleStepSelect(index)}
                   onMouseLeave={() => setIsUserInteracting(false)}
                 >
                   <div className="process-step-circle">
-                    {step.stepNumber}
+                    {step.number}
                   </div>
                   <div className="process-step-content">
-                    <h3 className="process-step-title">{step.title}</h3>
+                    <h3 className="process-step-title">
+                      <span className="process-step-inline-num">{step.number} — </span>
+                      {step.title}
+                    </h3>
                     <p className="process-step-desc">{step.description}</p>
                   </div>
                 </div>

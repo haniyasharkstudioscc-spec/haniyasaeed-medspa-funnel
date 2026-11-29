@@ -1,14 +1,14 @@
-/* Services Section — Luxury Burgundy Cards with Signature Dusty Blue Accent Card */
+/* Services Section — Clean, Description-Free Editorial Panels in Uniform Luxury Burgundy */
 .services-section {
   position: relative;
   background: 
-    radial-gradient(ellipse 65% 50% at 85% 90%, rgba(163, 184, 204, 0.22) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 45% at 15% 75%, rgba(217, 182, 166, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 85% 90%, rgba(163, 184, 204, 0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 45% at 15% 75%, rgba(217, 182, 166, 0.14) 0%, transparent 60%),
     linear-gradient(
       180deg,
       var(--warm-beige) 0%,
-      #F5EFE7 40%,
-      #EFE6DC 100%
+      #F5EFE7 45%,
+      #ECE2D6 100%
     );
   padding: 5.5rem 0 6.5rem 0;
   overflow: hidden;
@@ -20,135 +20,107 @@
   }
 }
 
-.services-grid-balanced {
+/* 4-Column / 2x2 Grid — Easy to scan, clean, and balanced */
+.services-editorial-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
-  max-width: 1120px;
+  max-width: 1080px;
   margin: 0 auto;
 }
 
-@media (min-width: 768px) {
-  .services-grid-balanced {
+@media (min-width: 680px) {
+  .services-editorial-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 1.85rem;
-    align-items: stretch;
+    gap: 1.75rem;
   }
 }
 
-/* Base Card Structure — Equal In Size & Refined Luxury Finishing */
-.service-card-balanced {
-  border-radius: 20px;
-  padding: 2.25rem 2rem;
-  min-height: 240px;
+/* Editorial Burgundy Panel */
+.service-editorial-item {
+  position: relative;
   display: flex;
   flex-direction: column;
-  position: relative;
-  box-shadow: 0 12px 32px rgba(62, 22, 34, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  justify-content: space-between;
+  min-height: 165px;
+  padding: 2.25rem 2.2rem;
+  border-radius: 18px;
+  background: linear-gradient(150deg, #6E2F40 0%, var(--burgundy) 55%, #3B1420 100%);
+  border: 1px solid rgba(217, 182, 166, 0.4);
+  color: var(--warm-beige);
+  box-shadow: 0 12px 30px rgba(62, 22, 34, 0.14), 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
 }
 
-@media (max-width: 767px) {
-  .service-card-balanced {
-    padding: 1.85rem 1.5rem;
-    min-height: auto;
+@media (max-width: 480px) {
+  .service-editorial-item {
+    min-height: 140px;
+    padding: 1.85rem 1.6rem;
   }
 }
 
-/* Burgundy Cards (Card 1, 2, 4) */
-.card-theme-burgundy {
-  background: linear-gradient(150deg, #6E2F40 0%, var(--burgundy) 55%, #3E1622 100%);
-  border: 1px solid rgba(217, 182, 166, 0.4);
-  color: var(--warm-beige);
+/* Top bar with icon and fine accent */
+.service-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
 }
 
-.card-theme-burgundy .service-title {
-  color: #FFFFFF;
-}
-
-.card-theme-burgundy .service-description {
-  color: rgba(246, 240, 231, 0.92);
-}
-
-.card-theme-burgundy .service-icon-box {
+.service-item-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
   background: rgba(163, 184, 204, 0.18);
   color: var(--dusty-blue-light);
   border: 1px solid rgba(163, 184, 204, 0.35);
-}
-
-/* Signature Dusty Blue Accent Card (Card 3: AI Follow-Ups) */
-.card-theme-blue-accent {
-  background: linear-gradient(150deg, #A8BED2 0%, var(--dusty-blue) 55%, #8BA3B9 100%);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  color: var(--deep-plum);
-  box-shadow: 0 14px 36px rgba(88, 119, 150, 0.22), 0 2px 10px rgba(0, 0, 0, 0.05);
-}
-
-.card-theme-blue-accent .service-title {
-  color: #240E16;
-}
-
-.card-theme-blue-accent .service-description {
-  color: #381A22;
-  font-weight: 450;
-}
-
-.card-theme-blue-accent .service-icon-box {
-  background: rgba(56, 38, 56, 0.12);
-  color: #240E16;
-  border: 1px solid rgba(56, 38, 56, 0.25);
-}
-
-/* Modern Hover Effects with Depth & Shadows */
-@media (hover: hover) {
-  .tilt-card-wrapper:hover .service-card-balanced {
-    transform: translateY(-5px);
-  }
-
-  .tilt-card-wrapper:hover .card-theme-burgundy {
-    border-color: rgba(163, 184, 204, 0.65);
-    box-shadow: 0 22px 48px rgba(35, 12, 18, 0.32), 0 0 24px rgba(163, 184, 204, 0.25);
-  }
-
-  .tilt-card-wrapper:hover .card-theme-blue-accent {
-    border-color: #FFFFFF;
-    box-shadow: 0 22px 48px rgba(88, 119, 150, 0.38), 0 0 24px rgba(163, 184, 204, 0.45);
-  }
-
-  .tilt-card-wrapper:hover .service-icon-box {
-    transform: scale(1.08) rotate(-3deg);
-  }
-}
-
-.service-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  margin-bottom: 1.25rem;
-}
-
-.service-icon-box {
-  width: 48px;
-  height: 48px;
-  border-radius: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.35s ease;
 }
 
-.service-title {
+.service-item-accent {
+  width: 24px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--dusty-blue) 0%, transparent 100%);
+  transition: width 0.35s ease;
+}
+
+/* Service Title — Editorial Cormorant Garamond */
+.service-editorial-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 4vw, 1.55rem);
+  font-size: clamp(1.4rem, 3.8vw, 1.75rem);
   font-weight: 500;
-  margin-bottom: 0.65rem;
-  line-height: 1.25;
+  color: #FFFFFF;
+  line-height: 1.22;
+  margin: 0;
+  letter-spacing: -0.01em;
+  transition: color 0.25s ease;
 }
 
-.service-description {
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  line-height: 1.62;
-  margin-top: auto;
+/* Hover Interaction Effects */
+@media (hover: hover) {
+  .tilt-card-wrapper:hover .service-editorial-item {
+    transform: translateY(-4px);
+    border-color: rgba(163, 184, 204, 0.7);
+    box-shadow: 0 20px 42px rgba(35, 12, 18, 0.3), 0 0 20px rgba(163, 184, 204, 0.2);
+  }
+
+  .tilt-card-wrapper:hover .service-item-icon-box {
+    background: var(--dusty-blue-dark);
+    color: #FFFFFF;
+    border-color: var(--dusty-blue-light);
+    transform: scale(1.08);
+  }
+
+  .tilt-card-wrapper:hover .service-item-accent {
+    width: 48px;
+    background: linear-gradient(90deg, var(--dusty-blue-light) 0%, transparent 100%);
+  }
+
+  .tilt-card-wrapper:hover .service-editorial-title {
+    color: var(--warm-beige);
+  }
 }

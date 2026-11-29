@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, Megaphone, Bot, BarChart3 } from 'lucide-react';
+import { Search, Megaphone, MessageSquare, BarChart3 } from 'lucide-react';
 import TiltCard from './TiltCard';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import './Services.css';
@@ -7,31 +7,19 @@ import './Services.css';
 const services = [
   {
     title: 'Clinic & Competitor Research',
-    description:
-      'Research the clinic, its treatments, local market and competitors to identify relevant advertising opportunities.',
     icon: Search,
-    theme: 'card-theme-burgundy',
   },
   {
     title: 'Treatment-Specific Meta Ads',
-    description:
-      'Create and launch targeted Meta Ads built around the clinic’s treatments and offers.',
     icon: Megaphone,
-    theme: 'card-theme-burgundy',
   },
   {
-    title: 'Personalized AI Follow-Ups',
-    description:
-      'Use personalized AI-powered follow-ups to respond to patient inquiries and move conversations towards bookings.',
-    icon: Bot,
-    theme: 'card-theme-blue-accent', // Beautiful blue-accent feature card!
+    title: 'Personalized Follow-Ups',
+    icon: MessageSquare,
   },
   {
     title: 'Performance Tracking & Reporting',
-    description:
-      'Track campaign performance and provide weekly reports on inquiries and booked appointments.',
     icon: BarChart3,
-    theme: 'card-theme-burgundy',
   },
 ];
 
@@ -42,7 +30,7 @@ export default function Services() {
   return (
     <section className="section-wrapper services-section" id="services">
       <div className="container">
-        {/* Section Header with Standout Eyebrow Label & Highlighted Words */}
+        {/* Section Header */}
         <div
           ref={headerRef}
           className={`section-header reveal-init ${headerRevealed ? 'reveal-active' : ''}`}
@@ -53,28 +41,25 @@ export default function Services() {
             <span className="highlight-burgundy">Inquiry</span> to{' '}
             <span className="highlight-blue">Booking</span>
           </h2>
-          <p>
-            Combining targeted advertising with personalized follow-ups to move more patient inquiries towards booked appointments.
-          </p>
         </div>
 
-        {/* 4 Equal-Size Cards Grid with Signature Blue Accent Card */}
+        {/* 4 Clean Editorial Burgundy Panels (No Descriptions, No Numbers) */}
         <div
           ref={gridRef}
-          className={`services-grid-balanced reveal-init ${gridRevealed ? 'reveal-active' : ''}`}
+          className={`services-editorial-grid reveal-init ${gridRevealed ? 'reveal-active' : ''}`}
         >
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
-              <TiltCard key={index} maxTilt={4} scale={1.015}>
-                <div className={`service-card-balanced ${service.theme}`}>
-                  <div className="service-card-header">
-                    <div className="service-icon-box">
-                      <Icon size={22} strokeWidth={2.2} />
+              <TiltCard key={index} maxTilt={3.5} scale={1.015}>
+                <div className="service-editorial-item">
+                  <div className="service-item-top">
+                    <div className="service-item-icon-box" aria-hidden="true">
+                      <Icon size={20} strokeWidth={2.2} />
                     </div>
+                    <span className="service-item-accent" aria-hidden="true" />
                   </div>
-                  <h3 className="service-title">{service.title}</h3>
-                  <p className="service-description">{service.description}</p>
+                  <h3 className="service-editorial-title">{service.title}</h3>
                 </div>
               </TiltCard>
             );

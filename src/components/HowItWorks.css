@@ -1,4 +1,4 @@
-/* How It Works Section — Connected 4-Step Linear Timeline (1 Row on Desktop/Laptop) */
+/* Process Section — Guaranteed 1 Row on Desktop/Laptop & Clear Vertical Mobile Timeline */
 .how-it-works-section {
   position: relative;
   background: linear-gradient(
@@ -32,8 +32,6 @@
 
 /* =========================================
    DESKTOP ANIMATED CONNECTING TRACK LINE
-   Center of 1st node to Center of 4th node:
-   Each node is 25% wide, so centers are at 12.5% and 87.5%
 ========================================= */
 .process-track-wrapper-desktop {
   display: none;
@@ -72,14 +70,14 @@
 }
 
 /* =========================================
-   GRID & STEP NODES
-   Mobile (<768px): Vertical stacked timeline
-   Laptop & Desktop (>=768px): Strict 4-column single horizontal row
+   TIMELINE GRID
+   Mobile (<768px): Clear vertical flow
+   Desktop (>=768px): Strict 4-column single horizontal row
 ========================================= */
 .process-timeline-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.85rem;
+  gap: 2rem;
   position: relative;
   z-index: 2;
 }
@@ -88,6 +86,7 @@
 @media (max-width: 767px) {
   .process-timeline-grid {
     padding-left: 0.5rem;
+    gap: 2.25rem;
   }
 
   .process-track-wrapper-mobile {
@@ -120,7 +119,7 @@
   }
 }
 
-/* Laptop and Desktop: GUARANTEED 4 COLUMNS IN 1 ROW (NEVER WRAPS) */
+/* Desktop & Laptop: STRICT SINGLE ROW (NEVER WRAPS) */
 @media (min-width: 768px) {
   .process-timeline-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -139,7 +138,7 @@
   }
 }
 
-/* Step Node Styling */
+/* Step Node */
 .process-step-node {
   display: flex;
   position: relative;
@@ -153,7 +152,7 @@
     flex-direction: row;
     align-items: flex-start;
     text-align: left;
-    gap: 1.25rem;
+    gap: 1.35rem;
     z-index: 2;
   }
 }
@@ -166,7 +165,7 @@
   }
 }
 
-/* Step Circle Indicator with Number */
+/* Circle Indicator with Step Number */
 .process-step-circle {
   width: 48px;
   height: 48px;
@@ -178,8 +177,9 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
+  letter-spacing: 0.02em;
   box-shadow: 0 4px 14px rgba(99, 43, 58, 0.1);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   flex-shrink: 0;
@@ -207,10 +207,10 @@
 }
 
 .process-step-node:hover .process-step-circle {
-  transform: scale(1.1);
+  transform: scale(1.08);
 }
 
-/* Step Typography */
+/* Step Content Typography */
 .process-step-content {
   min-width: 0;
   width: 100%;
@@ -218,13 +218,24 @@
 
 .process-step-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+  font-size: clamp(1.25rem, 2.5vw, 1.48rem);
   font-weight: 500;
   color: var(--burgundy);
   margin-bottom: 0.45rem;
-  line-height: 1.2;
+  line-height: 1.25;
   transition: color 0.25s ease;
   word-break: normal;
+}
+
+/* On desktop, the circle already has the number, so inline number is hidden on desktop for purity */
+.process-step-inline-num {
+  display: inline;
+}
+
+@media (min-width: 768px) {
+  .process-step-inline-num {
+    display: none;
+  }
 }
 
 .process-step-node.step-active .process-step-title {
@@ -234,14 +245,14 @@
 
 .process-step-desc {
   font-family: var(--font-sans);
-  font-size: 0.92rem;
-  line-height: 1.55;
+  font-size: 0.94rem;
+  line-height: 1.58;
   color: var(--text-body);
   margin: 0 auto;
 }
 
 @media (min-width: 768px) {
   .process-step-desc {
-    max-width: 210px;
+    max-width: 215px;
   }
 }

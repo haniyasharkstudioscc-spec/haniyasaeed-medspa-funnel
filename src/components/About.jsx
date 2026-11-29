@@ -26,7 +26,7 @@ export default function About() {
             <div className="about-role-subtitle">{BRAND_INFO.title}</div>
 
             <p className="about-bio-text">
-              "I combine treatment-specific Meta Ads with personalized AI follow-ups to turn more patient inquiries into booked appointments."
+              I combine treatment-specific Meta Ads with personalized AI follow-ups to turn more patient inquiries into booked appointments.
             </p>
           </div>
 

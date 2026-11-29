@@ -25,29 +25,16 @@ export default function WhoItsFor() {
               Is This the <span className="highlight-blue">Right Fit</span>?
             </h2>
             <p className="who-lead-desc">
-              This service is designed for established Med Spas and Aesthetic Clinics ready to grow their booked consultations.
+              Designed specifically for established Med Spas and Aesthetic Clinics ready to scale booked consultations.
             </p>
           </div>
 
-          {/* Right Clean Editorial Column (Minimal Beauty-Industry Line Symbols) */}
-          <div className="who-checklist-column">
+          {/* Right Clean Editorial Typography Column (No Checkmarks, No Numbers, No Cards) */}
+          <div className="who-editorial-column">
             {criteria.map((text, index) => (
-              <div key={index} className="who-check-item">
-                <div className="who-check-icon" aria-hidden="true">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
-                  </svg>
-                </div>
-                <div className="who-check-text">{text}</div>
+              <div key={index} className="who-editorial-row">
+                <span className="who-row-bullet" aria-hidden="true" />
+                <p className="who-row-text">{text}</p>
               </div>
             ))}
           </div>

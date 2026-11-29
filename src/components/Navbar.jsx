@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { INSTAGRAM_DM_URL, BRAND_INFO } from '../constants/config';
+import { getInstagramBookingUrl, BRAND_INFO } from '../constants/config';
 import './Navbar.css';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const bookingUrl = getInstagramBookingUrl('Booking');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -47,16 +48,17 @@ export default function Navbar() {
             {/* Desktop Navigation */}
             <div className="navbar-desktop">
               <a href="#services" className="nav-link">Services</a>
-              <a href="#how-it-works" className="nav-link">How It Works</a>
+              <a href="#how-it-works" className="nav-link">Process</a>
               <a href="#who-its-for" className="nav-link">Who It's For</a>
               <a href="#about" className="nav-link">About</a>
               <a
-                href={INSTAGRAM_DM_URL}
+                href={bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary btn-nav-compact"
+                aria-label="Book via Instagram DM"
               >
-                <span>Get Started</span>
+                <span>Booking</span>
                 <ArrowRight size={13} strokeWidth={2.4} />
               </a>
             </div>
@@ -81,7 +83,7 @@ export default function Navbar() {
             Services
           </a>
           <a href="#how-it-works" className="mobile-nav-link" onClick={closeMobileMenu}>
-            How It Works
+            Process
           </a>
           <a href="#who-its-for" className="mobile-nav-link" onClick={closeMobileMenu}>
             Who It's For
@@ -91,14 +93,15 @@ export default function Navbar() {
           </a>
           <div className="mobile-nav-cta">
             <a
-              href={INSTAGRAM_DM_URL}
+              href={bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary"
               style={{ width: '100%', padding: '0.85rem 1.5rem' }}
               onClick={closeMobileMenu}
+              aria-label="Book via Instagram DM"
             >
-              <span>Get Started</span>
+              <span>Booking</span>
               <ArrowRight size={15} strokeWidth={2.4} />
             </a>
           </div>

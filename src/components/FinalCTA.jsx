@@ -5,11 +5,11 @@ import './FinalCTA.css';
 
 export default function FinalCTA() {
   const [ctaRef, ctaRevealed] = useScrollReveal();
-  const bookingUrl = getInstagramBookingUrl('BOOKING');
+  const bookingUrl = getInstagramBookingUrl('Booking');
 
   return (
     <section className="final-cta-section" id="cta">
-      {/* Subtle Ambient Backlight Glow */}
+      {/* Ambient Backlight Glow */}
       <div className="final-cta-ambient-glow" aria-hidden="true" />
 
       <div className="container">
@@ -17,12 +17,10 @@ export default function FinalCTA() {
           ref={ctaRef}
           className={`final-cta-content reveal-init ${ctaRevealed ? 'reveal-active' : ''}`}
         >
-          <h2 className="final-cta-heading">
-            DM me &ldquo;BOOKING&rdquo; on Instagram.
-          </h2>
+          <h2 className="final-cta-heading">Ready to Get Started?</h2>
 
           <p className="final-cta-supporting">
-            Let's talk about turning more patient enquiries into booked consultations.
+            Let's turn more patient inquiries into booked appointments.
           </p>
 
           <div className="final-cta-button-container">
@@ -31,9 +29,9 @@ export default function FinalCTA() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary btn-cta-booking"
-              aria-label="DM BOOKING on Instagram"
+              aria-label="Book via Instagram DM"
             >
-              DM &ldquo;BOOKING&rdquo; on Instagram
+              Booking
             </a>
           </div>
         </div>
