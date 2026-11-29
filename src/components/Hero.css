@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Hero Section — Premium Luxury Med Spa Editorial Design
+   Hero Section — Bold, Modern Marketing Style (Personal Brand Funnel)
    ========================================================================== */
 
 .hero-section {
@@ -16,7 +16,7 @@
 
 @media (min-width: 768px) {
   .hero-section {
-    padding: 6.25rem 2rem 2.5rem 2rem;
+    padding: 6.75rem 2rem 2.75rem 2rem;
   }
 }
 
@@ -36,20 +36,20 @@
   object-fit: cover;
   object-position: center center;
   opacity: 0.94;
-  filter: brightness(0.96) contrast(1.02);
+  filter: brightness(0.95) contrast(1.02);
 }
 
-/* Subtle Warm Charcoal / Brown Overlay (Approx. 20–30% Opacity)
-   Keeps the treatment bed, equipment, room, and interior clearly visible */
+/* Subtle, Warm Dark Overlay (approx 20–30% density)
+   No heavy dark blocks, no blurred panels behind text */
 .hero-video-scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(28, 18, 22, 0.30) 0%,
-    rgba(24, 16, 20, 0.22) 40%,
-    rgba(22, 14, 18, 0.28) 75%,
-    rgba(18, 12, 16, 0.42) 100%
+    rgba(24, 16, 20, 0.35) 0%,
+    rgba(20, 14, 18, 0.22) 40%,
+    rgba(22, 14, 18, 0.28) 70%,
+    rgba(16, 11, 14, 0.42) 100%
   );
   z-index: 2;
   pointer-events: none;
@@ -65,7 +65,7 @@
 .hero-content {
   position: relative;
   width: 100%;
-  max-width: 820px;
+  max-width: 860px;
   margin: 0 auto;
   text-align: center;
   display: flex;
@@ -73,37 +73,37 @@
   align-items: center;
 }
 
-/* 1. Top Niche Label — Clean Sans-Serif, Moderate Letter Spacing, No Underlines */
-.hero-kicker {
+/* 1. Top Niche Label — Modern Sans-Serif, Slightly Bold, Reduced Tracking, No Underline */
+.hero-niche-kicker {
   display: inline-block;
   font-family: var(--font-sans);
-  font-size: clamp(0.74rem, 1.8vw, 0.85rem);
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-size: clamp(0.76rem, 1.8vw, 0.88rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #A3B8CC; /* Dusty Blue for elegant contrast */
+  color: #8CA6BE; /* Darker, Visible Dusty Blue Shade */
   margin-bottom: 0.85rem;
   line-height: 1.4;
-  text-shadow: 0 2px 8px rgba(18, 10, 14, 0.8), 0 1px 2px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8), 0 2px 10px rgba(18, 10, 14, 0.7);
   animation: heroFadeDown 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* 2. Main Headline — Premium Editorial Serif, Refined Weight, Exactly 2 Balanced Lines on Desktop */
+/* 2. Main Headline — Bold Modern Sans-Serif, 2 Balanced Lines on Desktop */
 .hero-headline {
-  font-family: var(--font-display), var(--font-serif);
-  font-size: clamp(2rem, 3.8vw, 3.15rem);
-  font-weight: 600;
-  line-height: 1.22;
+  font-family: var(--font-sans);
+  font-size: clamp(2.15rem, 4.4vw, 3.45rem);
+  font-weight: 800;
+  line-height: 1.18;
   color: #F6F0E7; /* Warm Ivory */
-  letter-spacing: -0.01em;
-  max-width: 780px;
-  margin: 0 0 0.95rem 0;
+  letter-spacing: -0.02em;
+  max-width: 820px;
+  margin: 0 0 1.05rem 0;
   word-break: normal;
-  text-shadow: 0 2px 14px rgba(18, 10, 14, 0.85), 0 1px 3px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
   animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
 }
 
-/* Balanced Two-Line Flow on Desktop (Guarantees exactly 2 lines and never leaves 'Inquiries' isolated) */
+/* Desktop: Exactly Two Balanced Lines */
 .hero-headline-line {
   display: inline;
 }
@@ -114,35 +114,39 @@
   }
 }
 
-/* 3. Appointment Promise — Modern Clean Sans-Serif, Champagne #D9BFA3, No Underline */
+/* Champagne Highlight for Key Marketing Hook */
+.hero-champagne-highlight {
+  color: #D9BFA3; /* Champagne */
+}
+
+/* 3. Appointment Promise — Clean Modern Sans-Serif, Champagne (#D9BFA3), No Underline */
 .hero-promise {
   font-family: var(--font-sans);
-  font-size: clamp(1.05rem, 2.2vw, 1.22rem);
+  font-size: clamp(1.08rem, 2.2vw, 1.25rem);
   font-weight: 600;
   color: #D9BFA3; /* Champagne */
   line-height: 1.4;
   letter-spacing: 0.01em;
-  margin-bottom: 0.75rem;
-  text-shadow: 0 2px 10px rgba(18, 10, 14, 0.85), 0 1px 2px rgba(0, 0, 0, 0.9);
+  margin-bottom: 0.85rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
   animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
 }
 
-/* 4. Positioning Statement — Elegant Serif / Refined Italic, Warm Ivory #F6F0E7, No Dashes */
+/* 4. Positioning Statement — Prominent Brand Statement, Warm Ivory (#F6F0E7), No Dashes */
 .hero-positioning {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(1.08rem, 2.3vw, 1.25rem);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-size: clamp(1.15rem, 2.4vw, 1.38rem);
+  font-weight: 600;
   color: #F6F0E7; /* Warm Ivory */
-  letter-spacing: 0.01em;
-  line-height: 1.5;
-  max-width: 580px;
-  margin: 0 0 1.65rem 0;
-  text-shadow: 0 2px 10px rgba(18, 10, 14, 0.85), 0 1px 2px rgba(0, 0, 0, 0.9);
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  max-width: 620px;
+  margin: 0 0 1.85rem 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
   animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both;
 }
 
-/* 5. Booking Button — Burgundy #632B3A, Warm Ivory #F6F0E7, Fully Visible On-Screen */
+/* 5. Booking Button — Burgundy (#632B3A), Warm Ivory Text, Rounded Pill */
 .hero-cta-box {
   width: 100%;
   display: flex;
@@ -153,18 +157,18 @@
 .hero-booking-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.85rem 2.5rem;
+  gap: 0.65rem;
+  padding: 0.88rem 2.6rem;
   font-family: var(--font-sans);
-  font-size: 0.98rem;
+  font-size: 1.02rem;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   color: #F6F0E7; /* Warm Ivory */
-  background-color: #632B3A; /* Signature Burgundy */
-  border: 1.5px solid rgba(217, 191, 163, 0.45); /* Subtle Champagne Border */
+  background-color: #632B3A; /* Burgundy */
+  border: 1.5px solid rgba(217, 191, 163, 0.45); /* Champagne Border Accent */
   border-radius: 9999px;
   box-shadow: 
-    0 6px 20px rgba(25, 12, 18, 0.45),
+    0 8px 24px rgba(99, 43, 58, 0.35),
     0 2px 6px rgba(0, 0, 0, 0.25);
   text-decoration: none;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -173,12 +177,12 @@
 }
 
 .hero-booking-btn:hover {
-  background-color: #7A3648;
+  background-color: #793447;
   border-color: #D9BFA3;
   color: #FFFFFF;
   transform: translateY(-2px);
   box-shadow: 
-    0 10px 26px rgba(25, 12, 18, 0.55),
+    0 12px 30px rgba(99, 43, 58, 0.45),
     0 0 16px rgba(217, 191, 163, 0.28);
 }
 
@@ -194,14 +198,14 @@
 
 @media (max-width: 480px) {
   .hero-section {
-    padding: 5rem 1rem 2rem 1rem;
+    padding: 4.75rem 1rem 2rem 1rem;
   }
 
   .hero-booking-btn {
     width: 100%;
-    max-width: 280px;
+    max-width: 290px;
     justify-content: center;
-    padding: 0.82rem 1.6rem;
+    padding: 0.85rem 1.75rem;
   }
 }
 

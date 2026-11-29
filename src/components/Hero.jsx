@@ -20,34 +20,36 @@ export default function Hero() {
         >
           <source src={heroVideo} type="video/mp4" />
         </video>
-        {/* Subtle, Warm Charcoal/Brown 20-30% Overlay for Natural Interior Visibility */}
+        {/* Subtle, Warm Dark Overlay: keeps room, bed, and equipment visible */}
         <div className="hero-video-scrim" />
       </div>
 
       <div className="container hero-container">
         <div className="hero-content">
           {/* 1. Top Niche Label */}
-          <span className="hero-kicker">
+          <div className="hero-niche-kicker">
             FOR ESTABLISHED MED SPAS &amp; AESTHETIC CLINICS
-          </span>
+          </div>
 
-          {/* 2. Main Headline — Exactly 2 Balanced Lines on Desktop */}
+          {/* 2. Main Headline: Bold Modern Sans-Serif with Champagne Highlight */}
           <h1 className="hero-headline">
             <span className="hero-headline-line">Turn More Patient Inquiries</span>{' '}
-            <span className="hero-headline-line">Into Booked Appointments</span>
+            <span className="hero-headline-line">
+              Into <span className="hero-champagne-highlight">Booked Appointments</span>
+            </span>
           </h1>
 
-          {/* 3. Appointment Promise */}
+          {/* 3. Appointment Promise in Champagne (#D9BFA3) */}
           <div className="hero-promise">
             10–15 Qualified Patient Appointments in 30 Days
           </div>
 
-          {/* 4. Positioning Statement */}
+          {/* 4. Strategic Positioning Statement — Prominent Brand Statement */}
           <p className="hero-positioning">
             I fix the gap between inquiry and booking.
           </p>
 
-          {/* 5. Booking Button */}
+          {/* 5. Booking Button in Burgundy (#632B3A) */}
           <div className="hero-cta-box">
             <a
               href={bookingUrl}
@@ -57,7 +59,7 @@ export default function Hero() {
               aria-label="Book on Instagram"
             >
               <span>Booking</span>
-              <ArrowRight size={16} strokeWidth={2.2} />
+              <ArrowRight size={16} strokeWidth={2.4} />
             </a>
           </div>
         </div>
