@@ -25,3 +25,5 @@ dist-ssr
 Thumbs.db
 
 .vite-temp/
+
+.vercel
