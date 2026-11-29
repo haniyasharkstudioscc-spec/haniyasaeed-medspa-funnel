@@ -1,17 +1,17 @@
 /* ==========================================================================
-   Process Section — Guaranteed 1 Row on Desktop & Distinct Vertical Mobile Flow
+   Process Section — 1 Horizontal Row (Desktop) & Compact Vertical Timeline (Mobile)
    ========================================================================== */
 
 .how-it-works-section {
   position: relative;
-  background-color: #F8F3ED; /* Eye-friendly, soft warm beige */
-  padding: 6.5rem 0;
+  background-color: #F8F3ED; /* Soft warm beige */
+  padding: 4.5rem 0;
   overflow: hidden;
 }
 
 @media (min-width: 768px) {
   .how-it-works-section {
-    padding: 8.5rem 0;
+    padding: 5.5rem 0;
   }
 }
 
@@ -46,7 +46,7 @@
   margin: 4rem auto 0 auto;
 }
 
-/* Desktop Connecting Track */
+/* Desktop Connecting Track (Horizontal) */
 .process-track-wrapper-desktop {
   display: none;
 }
@@ -55,7 +55,7 @@
   .process-track-wrapper-desktop {
     display: block;
     position: absolute;
-    top: 24px;
+    top: 22px;
     left: 12.5%;
     right: 12.5%;
     height: 3px;
@@ -83,165 +83,127 @@
   }
 }
 
-/* Timeline Grid */
+/* Timeline Layout */
 .process-timeline-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
   position: relative;
   z-index: 2;
 }
 
-/* Desktop (>= 768px): Strict 4-column Single Horizontal Row */
+/* Desktop (>= 768px): Guaranteed 4 Steps in 1 Horizontal Row */
 @media (min-width: 768px) {
   .process-timeline-grid {
+    display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.75rem;
   }
 }
 
-/* Mobile Track */
+/* Mobile Vertical Connecting Track Line (Thin line) */
 .process-track-wrapper-mobile {
-  display: none;
+  display: block;
+  position: absolute;
+  top: 18px;
+  bottom: 24px;
+  left: 17px;
+  width: 2px;
+  background: rgba(74, 104, 133, 0.22);
+  z-index: 1;
 }
 
-@media (max-width: 767px) {
+@media (min-width: 768px) {
   .process-track-wrapper-mobile {
-    display: block;
-    position: absolute;
-    top: 30px;
-    bottom: 30px;
-    left: 28px;
-    width: 2px;
-    background: rgba(74, 104, 133, 0.2);
-    z-index: 1;
+    display: none;
   }
 }
 
-/* Step Node Styling */
+/* Step Node — Clean & Compact (No large cards on mobile) */
 .process-step-node {
   position: relative;
   display: flex;
-  flex-direction: column;
-  padding: 1.75rem 1.4rem;
-  border-radius: 16px;
-  background: #FAF6F0;
-  border: 1px solid rgba(99, 43, 58, 0.08);
-  box-shadow: 0 6px 20px rgba(99, 43, 58, 0.04);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  align-items: flex-start;
+  gap: 1.15rem;
+  padding: 0.6rem 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  z-index: 2;
+  transition: transform 0.3s ease;
 }
 
 @media (min-width: 768px) {
   .process-step-node {
+    flex-direction: column;
     align-items: center;
     text-align: center;
     padding: 0 0.75rem;
-    background: transparent;
-    border: none;
-    box-shadow: none;
+    gap: 1.2rem;
+  }
+
+  .process-step-node:hover {
+    transform: translateY(-4px);
   }
 }
 
-/* Mobile Alternating Brand Color Visual Treatments */
-@media (max-width: 767px) {
-  .process-step-node {
-    margin-left: 20px;
-    padding: 1.6rem 1.5rem;
-  }
-
-  .burgundy-theme {
-    background: #FAF3F4;
-    border-left: 4px solid #632B3A;
-  }
-
-  .dusty-blue-theme {
-    background: #F2F6FA;
-    border-left: 4px solid #4A6885;
-  }
-
-  .champagne-theme {
-    background: #FAF7F2;
-    border-left: 4px solid #D9BFA3;
-  }
-
-  .pink-theme {
-    background: #FAF4F1;
-    border-left: 4px solid #D9B6A6;
-  }
-}
-
-.process-step-node:hover {
-  transform: translateY(-3px);
-}
-
-/* Circle Badge with Step Number */
+/* Single Small Numbering Marker (01, 02, 03, 04) */
 .process-step-circle {
-  width: 48px;
-  height: 48px;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
   border-radius: 50%;
+  background: #FAF6F0;
+  border: 2px solid #632B3A;
+  color: #632B3A;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 8px rgba(99, 43, 58, 0.15);
   transition: all 0.3s ease;
-  z-index: 2;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-/* Desktop Circle Theme */
 @media (min-width: 768px) {
-  .burgundy-theme .process-step-circle {
-    background-color: #632B3A;
-    color: #F6F0E7;
+  .process-step-circle {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    font-size: 0.92rem;
+    box-shadow: 0 4px 14px rgba(99, 43, 58, 0.18);
   }
 
-  .dusty-blue-theme .process-step-circle {
-    background-color: #4A6885;
+  .process-step-node:hover .process-step-circle {
+    background: #632B3A;
     color: #F6F0E7;
-  }
-
-  .champagne-theme .process-step-circle {
-    background-color: #D9BFA3;
-    color: #381A22;
-  }
-
-  .pink-theme .process-step-circle {
-    background-color: #7A3648;
-    color: #F6F0E7;
+    transform: scale(1.08);
   }
 }
 
-/* Mobile Circle Theme */
-@media (max-width: 767px) {
-  .burgundy-theme .process-step-circle {
-    background-color: #632B3A;
-    color: #F6F0E7;
-  }
-
-  .dusty-blue-theme .process-step-circle {
-    background-color: #4A6885;
-    color: #F6F0E7;
-  }
-
-  .champagne-theme .process-step-circle {
-    background-color: #CBB093;
-    color: #2A141A;
-  }
-
-  .pink-theme .process-step-circle {
-    background-color: #632B3A;
-    color: #F6F0E7;
-  }
+/* Step Node Accents */
+.dusty-blue-theme .process-step-circle {
+  border-color: #4A6885;
+  color: #4A6885;
 }
 
-/* Step Content */
+.champagne-theme .process-step-circle {
+  border-color: #C2A07E;
+  color: #9E7D5C;
+}
+
+.pink-theme .process-step-circle {
+  border-color: #B5796E;
+  color: #8C4E43;
+}
+
+/* Step Text Content */
 .process-step-content {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.25rem;
+  flex: 1;
 }
 
 .process-step-title {
@@ -250,16 +212,12 @@
   font-weight: 700;
   color: #381A22;
   margin: 0;
-  letter-spacing: -0.01em;
-}
-
-.process-step-inline-num {
-  display: inline;
+  line-height: 1.3;
 }
 
 @media (min-width: 768px) {
-  .process-step-inline-num {
-    display: none;
+  .process-step-title {
+    font-size: 1.22rem;
   }
 }
 
@@ -267,6 +225,6 @@
   font-family: var(--font-sans);
   font-size: 0.92rem;
   color: #5C3D46;
-  line-height: 1.5;
+  line-height: 1.55;
   margin: 0;
 }

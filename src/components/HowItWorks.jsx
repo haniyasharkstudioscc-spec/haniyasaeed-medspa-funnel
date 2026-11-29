@@ -50,21 +50,19 @@ export default function HowItWorks() {
           </p>
         </div>
 
-        {/* Timeline Container: 1 Row on Desktop, Sequential Alternating Cards on Mobile */}
+        {/* Timeline Container: 1 Horizontal Row on Desktop, Compact Vertical Timeline on Mobile */}
         <div
           ref={timelineRef}
           className={`process-timeline-container reveal-init ${timelineRevealed ? 'reveal-active' : ''}`}
         >
-          {/* Desktop Connecting Track */}
+          {/* Desktop Connecting Track (Horizontal) */}
           <div className="process-track-wrapper-desktop" aria-hidden="true">
             <div className="process-track-fill" />
           </div>
 
           <div className="process-timeline-grid">
             {/* Mobile Vertical Track Line */}
-            <div className="process-track-wrapper-mobile" aria-hidden="true">
-              <div className="process-track-fill-mobile" />
-            </div>
+            <div className="process-track-wrapper-mobile" aria-hidden="true" />
 
             {steps.map((step, index) => (
               <div
@@ -72,16 +70,15 @@ export default function HowItWorks() {
                 className={`process-step-node ${step.accentTheme} reveal-init ${
                   timelineRevealed ? 'reveal-active' : ''
                 }`}
-                style={{ transitionDelay: `${index * 160 + 100}ms` }}
+                style={{ transitionDelay: `${index * 140 + 100}ms` }}
               >
+                {/* Single Small Numbering Marker */}
                 <div className="process-step-circle">
                   {step.number}
                 </div>
                 <div className="process-step-content">
-                  <h3 className="process-step-title">
-                    <span className="process-step-inline-num">{step.number} — </span>
-                    {step.title}
-                  </h3>
+                  {/* Clean title without duplicate inline number */}
+                  <h3 className="process-step-title">{step.title}</h3>
                   <p className="process-step-desc">{step.description}</p>
                 </div>
               </div>

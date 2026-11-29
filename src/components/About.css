@@ -5,13 +5,13 @@
 .about-editorial-section {
   position: relative;
   background-color: #F4EDE5; /* Slightly richer, eye-friendly ivory tone */
-  padding: 6rem 0;
+  padding: 4.5rem 0;
   overflow: hidden;
 }
 
 @media (min-width: 768px) {
   .about-editorial-section {
-    padding: 8.5rem 0;
+    padding: 5.5rem 0;
   }
 }
 

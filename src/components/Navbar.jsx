@@ -10,7 +10,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 25) {
+      if (window.scrollY > 20) {
         setIsScrolled(true);
       } else {
         setIsScrolled(false);
@@ -37,9 +37,9 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className={`navbar ${isScrolled ? 'navbar-scrolled' : 'navbar-transparent'}`}>
-        <div className="container navbar-container">
-          {/* Brand Identity on the Left */}
+      <nav className={`navbar ${isScrolled ? 'navbar-scrolled' : 'navbar-floating'}`}>
+        <div className="navbar-container">
+          {/* Brand Identity on the Left - Crisp Burgundy, No Blur */}
           <a href="#hero" className="navbar-brand" onClick={closeMobileMenu} aria-label="Home">
             {BRAND_INFO.name}
           </a>
@@ -93,7 +93,6 @@ export default function Navbar() {
               About
             </a>
           </div>
-
           <div className="mobile-drawer-cta">
             <a
               href={bookingUrl}
@@ -110,7 +109,7 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Backdrop for Mobile Menu */}
+      {/* Dimmed backdrop overlay when drawer is open */}
       {mobileMenuOpen && (
         <div
           className="navbar-mobile-backdrop"

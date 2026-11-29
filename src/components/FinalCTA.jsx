@@ -17,12 +17,12 @@ export default function FinalCTA() {
           ref={ctaRef}
           className={`final-cta-content reveal-init ${ctaRevealed ? 'reveal-active' : ''}`}
         >
-          <h2 className="final-cta-heading">Ready to Get Started?</h2>
-
+          {/* ONLY this supporting text */}
           <p className="final-cta-supporting">
-            Ready to get started or have a question? DM me 'Booking' on Instagram.
+            DM me 'Booking' on Instagram.
           </p>
 
+          {/* Only ONE button below it */}
           <div className="final-cta-button-container">
             <a
               href={bookingUrl}

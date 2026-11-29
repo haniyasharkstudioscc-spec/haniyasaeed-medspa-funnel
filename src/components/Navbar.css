@@ -1,97 +1,86 @@
 /* ==========================================================================
-   Header & Navigation — Full Desktop Navigation & Responsive Mobile Solution
+   Header & Navigation — Clean Floating Navigation (Warm Ivory, Burgundy, No Blur)
    ========================================================================== */
 
 .navbar {
   position: fixed;
-  top: 0;
+  top: 1.15rem;
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: 1.1rem 0;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 0 1.25rem;
+  display: flex;
+  justify-content: center;
+  transition: top 0.3s ease;
   border: none !important;
   border-bottom: none !important;
 }
 
-/* Dual State: Transparent over Hero Video (NO bottom border line) */
-.navbar-transparent {
-  background: linear-gradient(180deg, rgba(20, 12, 16, 0.72) 0%, rgba(20, 12, 16, 0.15) 80%, transparent 100%);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  border-bottom: none;
+@media (max-width: 768px) {
+  .navbar {
+    top: 0.75rem;
+    padding: 0 0.85rem;
+  }
 }
 
-.navbar-transparent .navbar-brand {
-  color: #F6F0E7; /* Warm Ivory */
-}
-
-.navbar-transparent .nav-link {
-  color: rgba(246, 240, 231, 0.92);
-}
-
-.navbar-transparent .nav-link:hover {
-  color: #D9BFA3; /* Champagne hover */
-}
-
-.navbar-transparent .navbar-mobile-toggle {
-  color: #F6F0E7;
-}
-
-/* Dual State: Scrolled with smooth Warm Ivory backdrop (NO bottom border line) */
-.navbar-scrolled {
-  background: rgba(246, 240, 231, 0.96);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  padding: 0.82rem 0;
-  box-shadow: 0 4px 20px rgba(99, 43, 58, 0.08);
-  border-bottom: none;
-}
-
-.navbar-scrolled .navbar-brand {
-  color: #632B3A; /* Burgundy */
-}
-
-.navbar-scrolled .nav-link {
-  color: #381A22;
-}
-
-.navbar-scrolled .nav-link:hover {
-  color: #632B3A;
-}
-
-.navbar-scrolled .navbar-mobile-toggle {
-  color: #632B3A;
-}
-
-/* Container Inner Alignment */
+/* Floating Navigation Container — Warm Ivory, Crisp Rounded Corners, Zero Blur */
 .navbar-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
+  max-width: 1140px;
+  background-color: #F8F3ED; /* Clean Warm Ivory */
+  border-radius: 9999px;
+  padding: 0.72rem 1.75rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(217, 191, 163, 0.45);
+  /* Explicitly NO BLUR around Haniya Saeed or header */
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Brand Name in Corner / Left */
+.navbar-scrolled .navbar-container {
+  background-color: #FAF5F0;
+  box-shadow: 0 8px 30px rgba(99, 43, 58, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 0.65rem 1.65rem;
+}
+
+@media (max-width: 768px) {
+  .navbar-container {
+    border-radius: 14px;
+    padding: 0.6rem 1.15rem;
+  }
+  
+  .navbar-scrolled .navbar-container {
+    padding: 0.55rem 1.15rem;
+  }
+}
+
+/* Brand Name in Corner / Left — Clear Burgundy, No Blur */
 .navbar-brand {
   font-family: var(--font-sans);
-  font-size: clamp(1.15rem, 3.5vw, 1.35rem);
-  font-weight: 700;
+  font-size: clamp(1.15rem, 3.2vw, 1.35rem);
+  font-weight: 800;
   letter-spacing: -0.015em;
+  color: #632B3A !important; /* Always Crisp Burgundy */
   text-decoration: none;
   transition: opacity 0.25s ease;
   line-height: 1;
   z-index: 1002;
+  white-space: nowrap;
 }
 
 .navbar-brand:hover {
-  opacity: 0.88;
+  opacity: 0.85;
 }
 
 /* Desktop Navigation (Hidden on Mobile) */
 .navbar-desktop {
   display: none;
   align-items: center;
-  gap: 2rem;
+  gap: 1.85rem;
 }
 
 @media (min-width: 900px) {
@@ -103,30 +92,36 @@
 .nav-link {
   font-family: var(--font-sans);
   font-size: 0.92rem;
-  font-weight: 500;
+  font-weight: 600;
+  color: #381A22; /* Dark Plum / Burgundy */
   text-decoration: none;
-  transition: color 0.25s ease;
+  transition: color 0.2s ease;
   padding: 0.35rem 0;
   letter-spacing: 0.01em;
+}
+
+.nav-link:hover {
+  color: #632B3A; /* Rich Burgundy on hover */
 }
 
 /* Booking CTA Button on Far Right */
 .btn-nav-booking {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.54rem 1.4rem;
+  gap: 0.45rem;
+  padding: 0.52rem 1.35rem;
   font-family: var(--font-sans);
   font-size: 0.88rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.02em;
   color: #F6F0E7; /* Warm Ivory */
   background-color: #632B3A; /* Burgundy */
-  border: 1.5px solid rgba(217, 191, 163, 0.45); /* Champagne Border Accent */
+  border: 1.5px solid rgba(217, 191, 163, 0.5); /* Champagne Accent */
   border-radius: 9999px;
   text-decoration: none;
   box-shadow: 0 4px 14px rgba(99, 43, 58, 0.25);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
 }
 
 .btn-nav-booking:hover {
@@ -146,7 +141,7 @@
   color: #FFFFFF;
 }
 
-/* Mobile Hamburger Toggle */
+/* Mobile Hamburger Toggle — Burgundy */
 .navbar-mobile-toggle {
   display: flex;
   align-items: center;
@@ -154,8 +149,9 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  padding: 0.5rem;
+  padding: 0.35rem;
   z-index: 1002;
+  color: #632B3A; /* Burgundy */
   transition: transform 0.25s ease;
 }
 
@@ -171,32 +167,26 @@
   top: 0;
   left: 0;
   right: 0;
-  background: rgba(246, 240, 231, 0.98);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: #FAF5F0;
   padding: 5rem 1.75rem 2.25rem 1.75rem;
   box-shadow: 0 16px 36px rgba(99, 43, 58, 0.15);
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  transform: translateY(-115%);
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  gap: 1.5rem;
   z-index: 1001;
-  border-bottom: none;
+  transform: translateY(-110%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border-bottom: 2px solid rgba(217, 191, 163, 0.4);
 }
 
 .navbar-mobile-drawer.open {
   transform: translateY(0);
-  opacity: 1;
-  visibility: visible;
 }
 
 .mobile-drawer-links {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.85rem;
 }
 
 .mobile-nav-link {
@@ -205,43 +195,47 @@
   font-weight: 600;
   color: #381A22;
   text-decoration: none;
-  padding: 0.65rem 0;
-  transition: color 0.2s ease, transform 0.2s ease;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(99, 43, 58, 0.08);
+  transition: color 0.2s ease, padding-left 0.2s ease;
 }
 
-.mobile-nav-link:hover {
+.mobile-nav-link:hover,
+.mobile-nav-link:active {
   color: #632B3A;
-  transform: translateX(4px);
+  padding-left: 0.4rem;
 }
 
 .mobile-drawer-cta {
-  margin-top: 0.5rem;
+  padding-top: 0.5rem;
 }
 
 .mobile-booking-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
+  gap: 0.6rem;
   width: 100%;
-  padding: 0.88rem 1.5rem;
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 600;
-  color: #F6F0E7;
+  padding: 0.95rem 1.5rem;
   background-color: #632B3A;
-  border: 1.5px solid rgba(217, 191, 163, 0.45);
+  color: #F6F0E7;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
   border-radius: 9999px;
   text-decoration: none;
-  box-shadow: 0 6px 18px rgba(99, 43, 58, 0.25);
+  box-shadow: 0 6px 18px rgba(99, 43, 58, 0.3);
+  border: 1.5px solid rgba(217, 191, 163, 0.5);
 }
 
-/* Backdrop Overlay on Mobile */
+.mobile-booking-btn svg {
+  color: #D9BFA3;
+}
+
+/* Dimmed backdrop when mobile menu is open */
 .navbar-mobile-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(20, 12, 16, 0.5);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+  background: rgba(42, 12, 22, 0.5);
   z-index: 999;
 }

@@ -1,28 +1,32 @@
 import React from 'react';
-import { Calendar, MessageSquare, ArrowRight } from 'lucide-react';
-import { CALENDLY_URL, getInstagramBookingUrl } from '../constants/config';
+import { Calendar, ArrowRight } from 'lucide-react';
+import { CALENDLY_URL } from '../constants/config';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import './MiddleCTA.css';
 
 export default function MiddleCTA() {
   const [sectionRef, isRevealed] = useScrollReveal(0.12);
-  const instagramBookingUrl = getInstagramBookingUrl('Booking');
 
   return (
     <section className="section-wrapper middle-cta-section" ref={sectionRef}>
       <div className="container">
         <div className={`middle-cta-banner reveal-init ${isRevealed ? 'reveal-active' : ''}`}>
           <div className="middle-cta-content">
-            <span className="middle-cta-kicker">DIRECT PARTNERSHIP</span>
+            {/* Small label: "WORK WITH ME" */}
+            <span className="middle-cta-kicker">WORK WITH ME</span>
+
+            {/* Heading: "Let's Turn More Inquiries Into Booked Appointments." */}
             <h2 className="middle-cta-heading">
-              Ready to Turn Inquiries Into Confirmed Consultations?
+              Let's Turn More Inquiries Into Booked Appointments.
             </h2>
+
+            {/* Supporting text: "Let's discuss how we can bring more booked consultations to your clinic." */}
             <p className="middle-cta-subtext">
-              Choose your preferred path below to discuss tailored patient acquisition for your clinic.
+              Let's discuss how we can bring more booked consultations to your clinic.
             </p>
 
+            {/* ONLY ONE button: "Book Free Strategy Call" */}
             <div className="middle-cta-actions">
-              {/* Primary Action: Calendly Demo Call */}
               <a
                 href={CALENDLY_URL}
                 target="_blank"
@@ -33,18 +37,6 @@ export default function MiddleCTA() {
                 <Calendar size={18} strokeWidth={2.2} />
                 <span>Book Free Strategy Call</span>
                 <ArrowRight size={16} strokeWidth={2.4} />
-              </a>
-
-              {/* Secondary Action: Instagram DM */}
-              <a
-                href={instagramBookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary-instagram"
-                aria-label="DM Booking on Instagram"
-              >
-                <MessageSquare size={18} strokeWidth={2.2} />
-                <span>Booking</span>
               </a>
             </div>
           </div>

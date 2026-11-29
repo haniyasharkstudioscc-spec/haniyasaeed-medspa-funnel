@@ -1,4 +1,5 @@
 import React from 'react';
+import { Check } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import './WhoItsFor.css';
 
@@ -37,19 +38,27 @@ export default function WhoItsFor() {
           </p>
         </div>
 
-        {/* Distinctive 3-Tier Creative Layout */}
-        <div className="who-creative-grid">
+        {/* Clean Checklist-Style Layout with Subtle Checkmarks */}
+        <div className="who-checklist-container">
           {qualifyingPoints.map((point, index) => (
             <div
               key={point.tag}
-              className={`who-tier-card who-tier-${index + 1} reveal-init ${
+              className={`who-checklist-row reveal-init ${
                 isRevealed ? 'reveal-active' : ''
               }`}
-              style={{ transitionDelay: `${index * 160 + 100}ms` }}
+              style={{ transitionDelay: `${index * 150 + 100}ms` }}
             >
-              <div className="who-card-tag-pill">{point.tag}</div>
-              <h3 className="who-card-headline">{point.title}</h3>
-              <p className="who-card-copy">{point.description}</p>
+              {/* Subtle Checkmark Badge */}
+              <div className="who-check-badge" aria-hidden="true">
+                <Check size={18} strokeWidth={2.8} />
+              </div>
+
+              {/* Checklist Content */}
+              <div className="who-check-content">
+                <span className="who-check-tag">{point.tag}</span>
+                <h3 className="who-check-headline">{point.title}</h3>
+                <p className="who-check-desc">{point.description}</p>
+              </div>
             </div>
           ))}
         </div>
