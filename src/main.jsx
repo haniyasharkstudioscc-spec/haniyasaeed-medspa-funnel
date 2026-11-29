@@ -3,6 +3,10 @@ import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
 import './index.css';
 
+if (typeof document !== 'undefined') {
+  document.documentElement.classList.add('js-ready');
+}
+
 class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
