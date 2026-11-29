@@ -2,42 +2,56 @@ import React from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import './WhoItsFor.css';
 
-const criteria = [
-  'Established Med Spas and Aesthetic Clinics.',
-  'Approximately $50K–$150K in monthly revenue.',
-  'An existing patient base and the capacity to invest in advertising.',
+const qualifyingPoints = [
+  {
+    tag: 'PRACTICE TYPE',
+    title: 'Established Med Spas & Aesthetic Clinics',
+    description: 'Premier clinics looking to consistently fill consultation calendars with high-ticket aesthetic patients.'
+  },
+  {
+    tag: 'REVENUE BENCHMARK',
+    title: 'Approximately $50K–$150K Monthly Revenue',
+    description: 'A proven operating baseline with established treatment providers and clinic infrastructure.'
+  },
+  {
+    tag: 'GROWTH FOUNDATION',
+    title: 'Existing Patient Base & Advertising Budget',
+    description: 'Active client history and the dedicated capacity to invest in high-performing Meta acquisition funnels.'
+  }
 ];
 
 export default function WhoItsFor() {
-  const [sectionRef, sectionRevealed] = useScrollReveal();
+  const [sectionRef, isRevealed] = useScrollReveal(0.12);
 
   return (
-    <section className="section-wrapper who-section" id="who-its-for">
+    <section className="section-wrapper who-section" id="who-its-for" ref={sectionRef}>
       <div className="container">
-        <div
-          ref={sectionRef}
-          className={`who-layout-wrapper reveal-init ${sectionRevealed ? 'reveal-active' : ''}`}
-        >
-          {/* Left Narrative Column */}
-          <div className="who-lead-column">
-            <span className="editorial-eyebrow">WHO IT'S FOR</span>
-            <h2 className="who-heading">
-              Is This the <span className="highlight-blue">Right Fit</span>?
-            </h2>
-            <p className="who-lead-desc">
-              Designed specifically for established Med Spas and Aesthetic Clinics ready to scale booked consultations.
-            </p>
-          </div>
+        {/* Section Header */}
+        <div className={`who-header-center reveal-init ${isRevealed ? 'reveal-active' : ''}`}>
+          <span className="editorial-eyebrow">TARGET PARTNERSHIP</span>
+          <h2 className="who-heading">
+            Is This the <span className="highlight-who-dusty">Right Fit?</span>
+          </h2>
+          <p className="who-header-sub">
+            This boutique service is structured exclusively for clinics positioned for rapid, predictable expansion.
+          </p>
+        </div>
 
-          {/* Right Clean Editorial Typography Column (No Checkmarks, No Numbers, No Cards) */}
-          <div className="who-editorial-column">
-            {criteria.map((text, index) => (
-              <div key={index} className="who-editorial-row">
-                <span className="who-row-bullet" aria-hidden="true" />
-                <p className="who-row-text">{text}</p>
-              </div>
-            ))}
-          </div>
+        {/* Distinctive 3-Tier Creative Layout */}
+        <div className="who-creative-grid">
+          {qualifyingPoints.map((point, index) => (
+            <div
+              key={point.tag}
+              className={`who-tier-card who-tier-${index + 1} reveal-init ${
+                isRevealed ? 'reveal-active' : ''
+              }`}
+              style={{ transitionDelay: `${index * 160 + 100}ms` }}
+            >
+              <div className="who-card-tag-pill">{point.tag}</div>
+              <h3 className="who-card-headline">{point.title}</h3>
+              <p className="who-card-copy">{point.description}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

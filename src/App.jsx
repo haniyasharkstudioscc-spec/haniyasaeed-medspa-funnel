@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import Services from './components/Services';
 import GapSection from './components/GapSection';
 import HowItWorks from './components/HowItWorks';
+import MiddleCTA from './components/MiddleCTA';
 import WhoItsFor from './components/WhoItsFor';
 import About from './components/About';
 import FinalCTA from './components/FinalCTA';
@@ -12,16 +13,16 @@ import Footer from './components/Footer';
 /**
  * Haniya Saeed — Med Spa Marketing Funnel Page
  * 
- * Architecture (Burgundy & Warm Ivory Dominant):
- * 1. Navbar — Minimal & sticky with transparent-to-ivory transition
- * 2. Hero Section — Actual background video with Burgundy & neutral overlay
- * 3. What I Do — Coordinated editorial cards with subtle 3D tilt
- * 4. The Gap — Simplified 3-point problem layout without repeated CTAs
- * 5. How It Works — Compact horizontal connected timeline
- * 6. Who It's For — "Is This the Right Fit?" qualification layout
- * 7. About Me — Personal introduction featuring actual portrait
- * 8. Final CTA — Cohesive closing section
- * 9. Footer — Clean Burgundy & Dusty Blue footer with Instagram link
+ * 1. Navbar — Full desktop navigation & responsive mobile drawer (no divider line)
+ * 2. Hero Section — Video background with dark dusty blue niche strip & prominent positioning statement
+ * 3. Services — 4 core treatment marketing offerings
+ * 4. The Gap — Oversized title & asymmetrical sequential problem reveal
+ * 5. Process — Strict 1-row desktop timeline & alternating mobile sequence
+ * 6. Middle CTA — Dual conversion options (Calendly Free Strategy Call + Instagram DM)
+ * 7. Who It's For — Creative 3-tier qualification layout
+ * 8. About Me — Personal introduction & proportional portrait
+ * 9. Final CTA — Focused single Instagram Booking CTA
+ * 10. Footer — Clean Instagram-only social footer
  */
 export default function App() {
   return (
@@ -29,31 +30,34 @@ export default function App() {
       {/* Navigation */}
       <Navbar />
 
-      {/* Main Flow */}
+      {/* Main Funnel Flow */}
       <main>
-        {/* Hero Section */}
+        {/* 1. Hero Section */}
         <Hero />
 
-        {/* What I Do */}
+        {/* 2. What I Do / Services */}
         <Services />
 
-        {/* The Inquiry-To-Booking Problem */}
+        {/* 3. The Gap */}
         <GapSection />
 
-        {/* How It Works */}
+        {/* 4. Process */}
         <HowItWorks />
 
-        {/* Is This the Right Fit? */}
+        {/* 5. Middle CTA: Calendly + Instagram */}
+        <MiddleCTA />
+
+        {/* 6. Is This the Right Fit? */}
         <WhoItsFor />
 
-        {/* About Me */}
+        {/* 7. About Me */}
         <About />
 
-        {/* Final Call to Action */}
+        {/* 8. Final Call to Action */}
         <FinalCTA />
       </main>
 
-      {/* Footer */}
+      {/* 9. Footer */}
       <Footer />
     </div>
   );

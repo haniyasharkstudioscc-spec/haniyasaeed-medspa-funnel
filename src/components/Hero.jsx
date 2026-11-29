@@ -20,18 +20,18 @@ export default function Hero() {
         >
           <source src={heroVideo} type="video/mp4" />
         </video>
-        {/* Subtle, Warm Dark Overlay: keeps room, bed, and equipment visible */}
+        {/* Soft, comfortable dark warm overlay preserving video visibility */}
         <div className="hero-video-scrim" />
       </div>
 
       <div className="container hero-container">
         <div className="hero-content">
-          {/* 1. Top Niche Label */}
-          <div className="hero-niche-kicker">
+          {/* 1. Top Niche Label with Dark Dusty Blue Highlight Strip */}
+          <div className="hero-niche-strip">
             FOR ESTABLISHED MED SPAS &amp; AESTHETIC CLINICS
           </div>
 
-          {/* 2. Main Headline: Bold Modern Sans-Serif with Champagne Highlight */}
+          {/* 2. Main Headline: Bold Modern Sans-Serif with Champagne Accent */}
           <h1 className="hero-headline">
             <span className="hero-headline-line">Turn More Patient Inquiries</span>{' '}
             <span className="hero-headline-line">
@@ -44,7 +44,7 @@ export default function Hero() {
             10–15 Qualified Patient Appointments in 30 Days
           </div>
 
-          {/* 4. Strategic Positioning Statement — Prominent Brand Statement */}
+          {/* 4. Strategic Positioning Statement — Prominent, Bold, Sophisticated */}
           <p className="hero-positioning">
             I fix the gap between inquiry and booking.
           </p>

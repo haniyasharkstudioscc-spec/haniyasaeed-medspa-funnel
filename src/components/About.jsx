@@ -5,21 +5,13 @@ import myPicture from '../assets/my-pic.jpeg';
 import './About.css';
 
 export default function About() {
-  const [sectionRef, sectionRevealed] = useScrollReveal();
+  const [sectionRef, isRevealed] = useScrollReveal(0.12);
 
   return (
-    <section className="section-wrapper about-editorial-section" id="about">
+    <section className="section-wrapper about-editorial-section" id="about" ref={sectionRef}>
       <div className="container">
-        <div
-          ref={sectionRef}
-          className={`about-editorial-grid reveal-init ${sectionRevealed ? 'reveal-active' : ''}`}
-        >
-          {/* Details & Introduction Column: First in DOM for mobile order:
-              1. ABOUT ME label
-              2. Haniya Saeed heading
-              3. Med Spa Marketing title
-              4. Short introduction
-          */}
+        <div className={`about-editorial-grid reveal-init ${isRevealed ? 'reveal-active' : ''}`}>
+          {/* Column 1: Details & Introduction (First in DOM: Text first on Mobile, Left on Desktop) */}
           <div className="about-text-lead">
             <span className="editorial-eyebrow">ABOUT ME</span>
             <h2 className="about-name-title">{BRAND_INFO.name}</h2>
@@ -30,7 +22,7 @@ export default function About() {
             </p>
           </div>
 
-          {/* Photograph Column: Second in DOM (underneath text on mobile, on the right on desktop) */}
+          {/* Column 2: Photograph (Second in DOM: Picture below on Mobile, Right on Desktop) */}
           <div className="about-portrait-wrapper">
             <div className="about-photo-frame">
               <img
@@ -39,7 +31,6 @@ export default function About() {
                 className="about-actual-photo"
                 loading="lazy"
               />
-              <div className="about-photo-glare" aria-hidden="true" />
             </div>
           </div>
         </div>
