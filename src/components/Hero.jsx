@@ -9,8 +9,8 @@ export default function Hero() {
 
   return (
     <header className="hero-section" id="hero">
-      {/* Background Container with User's Med Spa Interior Video */}
-      <div className="hero-video-container" aria-hidden="true">
+      {/* Cinematic Med Spa Background Video with Balanced Dark Warm Overlay */}
+      <div className="hero-video-wrapper" aria-hidden="true">
         <video
           className="hero-video"
           autoPlay
@@ -20,45 +20,40 @@ export default function Hero() {
         >
           <source src={heroVideo} type="video/mp4" />
         </video>
-        <div className="hero-overlay-subtle" />
+        {/* Soft, Dark Warm Espresso & Charcoal Cinematic Scrim */}
+        <div className="hero-cinematic-scrim" />
       </div>
 
-      {/* Ambient Glow for Depth */}
-      <div className="hero-ambient-glow" aria-hidden="true" />
-
-      <div className="container">
+      <div className="container hero-container">
         <div className="hero-content">
-          {/* Small, Clearly Visible Niche Label */}
-          <div className="hero-niche-label">
-            FOR ESTABLISHED <span className="hero-niche-highlight">MED SPAS</span> &{' '}
-            <span className="hero-niche-highlight">AESTHETIC CLINICS</span>
-          </div>
+          {/* 1. Audience / Niche Kicker */}
+          <span className="hero-kicker">
+            FOR ESTABLISHED MED SPAS &amp; AESTHETIC CLINICS
+          </span>
 
-          {/* Main Headline */}
+          {/* 2. Primary Focal Headline */}
           <h1 className="hero-headline">
-            Turn More Patient Inquiries Into{' '}
-            <span className="hero-headline-highlight">Booked Appointments</span>
+            Turn More Patient Inquiries
+            <br className="hero-br-desktop" /> Into Booked Appointments
           </h1>
 
-          {/* Appointment Promise — Prominent & High Contrast */}
-          <p className="hero-promise-text">
-            <span className="hero-promise-highlight">10–15 Qualified Patient Appointments in 30 Days</span>
-          </p>
-
-          {/* Positioning Statement — Clear, High Contrast & Readable */}
-          <div className="hero-positioning-standalone">
-            <p className="hero-positioning-text">
-              I fix the gap between inquiry and booking.
-            </p>
+          {/* 3. Distinct Core Promise */}
+          <div className="hero-promise">
+            10–15 Qualified Patient Appointments in 30 Days
           </div>
 
-          {/* CTA Button: Booking */}
-          <div className="hero-cta-wrapper">
+          {/* 4. Strategic Positioning */}
+          <p className="hero-positioning">
+            I fix the gap between inquiry and booking.
+          </p>
+
+          {/* 5. Refined Premium Booking Action */}
+          <div className="hero-cta-box">
             <a
               href={bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary hero-btn-refined"
+              className="hero-booking-btn"
               aria-label="Book on Instagram"
             >
               <span>Booking</span>

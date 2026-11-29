@@ -48,6 +48,7 @@
   --shadow-button-hover: 0 10px 24px -3px rgba(99, 43, 58, 0.42);
 
   /* Typography */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-serif: 'Cormorant Garamond', Garamond, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 

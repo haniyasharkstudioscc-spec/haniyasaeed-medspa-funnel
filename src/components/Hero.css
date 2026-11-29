@@ -1,4 +1,7 @@
-/* Hero Section — Fully Responsive Luxury Editorial Atmosphere */
+/* ==========================================================================
+   Hero Section — Luxury Campaign Editorial Typography & Cinematic Video
+   ========================================================================== */
+
 .hero-section {
   position: relative;
   min-height: 100vh;
@@ -6,19 +9,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6.75rem 1.25rem 4.5rem 1.25rem;
+  padding: 7.5rem 1.25rem 4.5rem 1.25rem;
   overflow: hidden;
-  background-color: #1A0D12;
+  background-color: #160D12;
 }
 
 @media (min-width: 768px) {
   .hero-section {
-    padding: 9rem 2.25rem 5.5rem 2.25rem;
+    padding: 9.5rem 2.5rem 5.5rem 2.5rem;
   }
 }
 
-/* Background Video Container — Visible & Fluid */
-.hero-video-container {
+/* Background Video Container with Controlled Cinematic Presence */
+.hero-video-wrapper {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -32,58 +35,46 @@
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  opacity: 0.88;
-  filter: contrast(1.04) saturate(1.02);
+  opacity: 0.60;
+  filter: brightness(0.82) contrast(1.05) saturate(0.92);
+  transform: scale(1.02);
+  transition: opacity 0.5s ease;
 }
 
-/* Subtle Gradient Overlay — Preserves Video Visibility while guaranteeing 100% Text Legibility */
-.hero-overlay-subtle {
+/* Balanced Dark Warm Espresso & Charcoal Overlay:
+   Softens video intensity while keeping the luxury Med Spa interior clearly visible */
+.hero-cinematic-scrim {
   position: absolute;
   inset: 0;
   background: 
+    radial-gradient(
+      ellipse 80% 65% at 50% 45%,
+      rgba(28, 18, 22, 0.66) 0%,
+      rgba(20, 13, 17, 0.85) 75%,
+      rgba(16, 10, 13, 0.94) 100%
+    ),
     linear-gradient(
       180deg,
-      rgba(26, 10, 16, 0.52) 0%,
-      rgba(26, 10, 16, 0.28) 35%,
-      rgba(26, 10, 16, 0.42) 65%,
-      rgba(26, 10, 16, 0.76) 100%
+      rgba(18, 11, 15, 0.72) 0%,
+      rgba(26, 17, 22, 0.48) 35%,
+      rgba(22, 14, 18, 0.65) 70%,
+      rgba(16, 10, 13, 0.95) 100%
     );
   z-index: 2;
   pointer-events: none;
 }
 
-/* Ambient Floating Glow Behind Hero Content */
-.hero-ambient-glow {
-  position: absolute;
-  top: 45%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 640px;
-  height: 380px;
-  background: radial-gradient(ellipse at center, rgba(163, 184, 204, 0.18) 0%, rgba(99, 43, 58, 0.14) 50%, transparent 75%);
-  filter: blur(50px);
-  pointer-events: none;
-  z-index: 3;
-  animation: heroAuraFloat 10s ease-in-out infinite alternate;
-}
-
-@keyframes heroAuraFloat {
-  0% {
-    transform: translate(-50%, -50%) scale(0.95);
-    opacity: 0.7;
-  }
-  100% {
-    transform: translate(-50%, -46%) scale(1.08);
-    opacity: 1;
-  }
-}
-
-/* Hero Content */
-.hero-content {
+/* Hero Content Area */
+.hero-container {
   position: relative;
   z-index: 5;
   width: 100%;
-  max-width: 860px;
+}
+
+.hero-content {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
   margin: 0 auto;
   text-align: center;
   display: flex;
@@ -91,163 +82,152 @@
   align-items: center;
 }
 
-/* Small, clearly visible & high-contrast niche label */
-.hero-niche-label {
+/* 1. Audience / Niche Kicker — Clean, Spaced, Crisp Uppercase */
+.hero-kicker {
+  display: inline-block;
   font-family: var(--font-sans);
-  font-size: clamp(0.78rem, 3.2vw, 0.88rem);
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-size: clamp(0.75rem, 2vw, 0.86rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--warm-beige);
-  margin-bottom: 1.25rem;
-  line-height: 1.45;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  color: #EBD8C3; /* Soft Luminous Champagne */
+  margin-bottom: 1.35rem;
+  line-height: 1.4;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
   animation: heroFadeDown 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.hero-niche-highlight {
-  color: var(--dusty-blue-light);
-  border-bottom: 1.5px solid var(--dusty-blue);
-  padding-bottom: 2px;
-}
-
-/* Main Headline */
+/* 2. Main Dominant Headline — High-End Luxury Editorial Display */
 .hero-headline {
-  font-size: clamp(2.2rem, 7.2vw, 4.4rem);
-  font-weight: 500;
-  line-height: 1.14;
-  color: #FFFFFF;
-  letter-spacing: -0.02em;
-  margin-bottom: 1.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 6.2vw, 4.45rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #FFFDF9; /* Pure Warm Ivory */
+  letter-spacing: -0.015em;
+  margin: 0 0 1.5rem 0;
   word-break: break-word;
-  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.85), 0 2px 8px rgba(0, 0, 0, 0.9);
   animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
 }
 
-.hero-headline-highlight {
-  position: relative;
-  color: var(--dusty-blue-light);
-  font-weight: 700;
-  display: inline-block;
-  text-shadow: 0 3px 20px rgba(88, 119, 150, 0.6);
-  background: linear-gradient(135deg, #FFFFFF 0%, var(--dusty-blue-light) 50%, #C4D7E8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Balanced Desktop Line Break */
+.hero-br-desktop {
+  display: none;
 }
 
-/* Appointment Promise — Bold, Prominent & High Contrast */
-.hero-promise-text {
-  font-family: var(--font-sans);
-  font-size: clamp(1.1rem, 4vw, 1.38rem);
-  font-weight: 700;
-  color: var(--warm-beige);
-  line-height: 1.48;
-  margin-bottom: 1.35rem;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
-  animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
-}
-
-.hero-promise-highlight {
-  color: var(--nude-pink);
-  text-decoration: underline;
-  text-decoration-color: rgba(217, 182, 166, 0.7);
-  text-underline-offset: 4px;
-}
-
-/* Standalone Positioning Statement — High Contrast, Readable & Elegant */
-.hero-positioning-standalone {
-  position: relative;
-  margin-bottom: 2.25rem;
-  padding: 0.4rem 0;
-  animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
-}
-
-.hero-positioning-text {
-  font-family: var(--font-serif);
-  font-size: clamp(1.15rem, 4vw, 1.45rem);
-  font-style: italic;
-  font-weight: 400;
-  color: #FFFFFF;
-  letter-spacing: 0.02em;
-  line-height: 1.45;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
-  display: inline-block;
-  position: relative;
-}
-
-.hero-positioning-text::before,
-.hero-positioning-text::after {
-  content: '—';
-  margin: 0 0.65rem;
-  color: var(--dusty-blue);
-  font-style: normal;
-  opacity: 0.9;
-}
-
-@media (max-width: 480px) {
-  .hero-positioning-text::before,
-  .hero-positioning-text::after {
-    display: none;
+@media (min-width: 768px) {
+  .hero-br-desktop {
+    display: inline;
   }
 }
 
-/* Single Compact & Proportional CTA Button: Booking */
-.hero-cta-wrapper {
+/* 3. Distinct Core Promise — Luminous Champagne Tone, High Contrast */
+.hero-promise {
+  font-family: var(--font-sans);
+  font-size: clamp(1.12rem, 3.2vw, 1.38rem);
+  font-weight: 600;
+  color: #F5E5CF; /* Luminous Champagne Gold */
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  margin-bottom: 1.15rem;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+  animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+
+/* 4. Strategic Positioning — Crisp Modern Sans, Straightforward & Legible */
+.hero-positioning {
+  font-family: var(--font-sans);
+  font-size: clamp(1.02rem, 2.4vw, 1.18rem);
+  font-weight: 400;
+  font-style: normal;
+  color: #E2E8EE; /* Soft Crisp Ivory / Dusty Tint */
+  letter-spacing: 0.01em;
+  line-height: 1.55;
+  max-width: 620px;
+  margin: 0 0 2.35rem 0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+  animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+}
+
+/* 5. Refined Premium Booking Button — Velvet Burgundy with Champagne Accent */
+.hero-cta-box {
   width: 100%;
   display: flex;
   justify-content: center;
   animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
 }
 
-.hero-btn-refined {
-  padding: 0.9rem 2.4rem;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
-  color: var(--warm-beige);
-  border: 1px solid rgba(217, 182, 166, 0.45);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  position: relative;
-  overflow: hidden;
-  border-radius: 9999px;
+.hero-booking-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
+  padding: 0.95rem 2.6rem;
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #FFFDF9;
+  background: linear-gradient(135deg, #6E2D3F 0%, #4B1B29 100%);
+  border: 1.5px solid rgba(235, 216, 195, 0.55);
+  border-radius: 9999px;
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.3);
   text-decoration: none;
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-booking-btn:hover {
+  background: linear-gradient(135deg, #81344B 0%, #5B2132 100%);
+  border-color: #F5E5CF;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 
+    0 12px 32px rgba(0, 0, 0, 0.55),
+    0 0 20px rgba(235, 216, 195, 0.28);
+}
+
+.hero-booking-btn svg {
+  transition: transform 0.25s ease;
+  color: #F5E5CF;
+}
+
+.hero-booking-btn:hover svg {
+  transform: translateX(4px);
+  color: #FFFFFF;
 }
 
 @media (max-width: 480px) {
-  .hero-btn-refined {
+  .hero-booking-btn {
     width: 100%;
     max-width: 290px;
-    padding: 0.95rem 1.8rem;
+    justify-content: center;
+    padding: 0.92rem 1.8rem;
   }
 }
 
-.hero-btn-refined:hover {
-  background: linear-gradient(135deg, var(--burgundy-light) 0%, var(--burgundy) 100%);
-  border-color: var(--dusty-blue-light);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 16px rgba(163, 184, 204, 0.3);
-}
-
-.hero-btn-refined:hover svg {
-  transform: translateX(4px);
-}
-
-.hero-btn-refined svg {
-  transition: transform 0.25s ease;
-}
-
-/* Keyframes */
+/* Entrance Animations */
 @keyframes heroFadeDown {
-  from { opacity: 0; transform: translateY(-16px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes heroFadeUp {
-  from { opacity: 0; transform: translateY(22px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
