@@ -1,55 +1,27 @@
 import React from 'react';
-import { useScrollReveal } from '../hooks/useScrollReveal';
 import './WhoItsFor.css';
 
 const qualifyingPoints = [
-  {
-    title: 'Established Med Spas & Aesthetic Clinics',
-    description: 'Premier clinics looking to consistently fill consultation calendars with high-ticket aesthetic patients.'
-  },
-  {
-    title: 'Approximately $50K–$150K in Monthly Revenue',
-    description: 'A proven operating baseline with established treatment providers and clinic infrastructure.'
-  },
-  {
-    title: 'An Existing Patient Base and the Capacity to Invest in Advertising',
-    description: 'Active client history and the dedicated capacity to invest in high-performing Meta acquisition funnels.'
-  }
+  'Established Med Spas & Aesthetic Clinics',
+  'Approximately $50K–$150K in Monthly Revenue',
+  'Existing Patient Base & Capacity to Invest in Marketing'
 ];
 
 export default function WhoItsFor() {
-  const [sectionRef, isRevealed] = useScrollReveal(0.12);
-
   return (
-    <section className="section-wrapper who-section" id="who-its-for" ref={sectionRef}>
+    <section className="section-wrapper who-section" id="who-its-for">
       <div className="container">
-        {/* Section Header */}
-        <div className={`who-header-center reveal-init ${isRevealed ? 'reveal-active' : ''}`}>
-          <h2 className="who-heading">
-            Is This the <span className="highlight-who-dusty">Right Fit?</span>
-          </h2>
-          <p className="who-header-sub">
-            This service is designed for established med spas and aesthetic clinics ready to attract more patients and turn inquiries into booked consultations.
-          </p>
+        {/* Section Header: Exact Heading "Who This Is For" */}
+        <div className="who-header-center">
+          <h2 className="who-heading">Who This Is For</h2>
         </div>
 
-        {/* Clean, Light Editorial Checklist with Subtle Small Dots */}
+        {/* Clean, Minimal Checklist with Subtle Small Dots — No Descriptions */}
         <div className="who-list-container">
-          {qualifyingPoints.map((point, index) => (
-            <div
-              key={point.title}
-              className={`who-list-item reveal-init ${
-                isRevealed ? 'reveal-active' : ''
-              }`}
-              style={{ transitionDelay: `${index * 130 + 80}ms` }}
-            >
-              {/* Subtle Small Accent Dot */}
+          {qualifyingPoints.map((point) => (
+            <div key={point} className="who-list-item">
               <span className="who-dot" aria-hidden="true" />
-
-              <div className="who-item-body">
-                <h3 className="who-item-title">{point.title}</h3>
-                <p className="who-item-desc">{point.description}</p>
-              </div>
+              <span className="who-item-title">{point}</span>
             </div>
           ))}
         </div>

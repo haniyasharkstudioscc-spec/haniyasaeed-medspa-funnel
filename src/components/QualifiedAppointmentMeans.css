@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Qualified Appointment Means Section — Placed Immediately After Hero
+   ONE Heading + ONE Single Elegant Card with ONLY the Exact Sentence
+   ========================================================================== */
+
+.qualified-appointment-section {
+  position: relative;
+  background-color: #FAF6F0; /* Soft Warm Ivory */
+  padding: 4.5rem 0;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .qualified-appointment-section {
+    padding: 5.5rem 0;
+  }
+}
+
+.qualified-heading {
+  font-family: var(--font-display), var(--font-serif);
+  font-size: clamp(2.2rem, 4.8vw, 3.3rem);
+  font-weight: 600;
+  color: #381A22;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-align: center;
+  margin: 0 auto 2.5rem auto;
+  max-width: 800px;
+}
+
+/* ONE Single Elegant Card — Minimal, Visually Attractive & Premium */
+.qualified-single-card {
+  max-width: 860px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(99, 43, 58, 0.18);
+  border-radius: 20px;
+  padding: clamp(2.25rem, 5vw, 3.25rem) clamp(1.6rem, 5vw, 3.25rem);
+  box-shadow: 
+    0 12px 36px rgba(99, 43, 58, 0.05),
+    0 2px 10px rgba(0, 0, 0, 0.02);
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.qualified-single-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 16px 42px rgba(99, 43, 58, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+/* Exact Qualification Sentence — Bold, Prominent, Easy to Read in Burgundy */
+.qualified-sentence {
+  font-family: var(--font-sans);
+  font-size: clamp(1.18rem, 2.6vw, 1.48rem);
+  font-weight: 700;
+  color: #632B3A; /* Burgundy */
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  margin: 0;
+}

@@ -1,11 +1,11 @@
 import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import QualifiedAppointmentMeans from './components/QualifiedAppointmentMeans';
 import Services from './components/Services';
 import GapSection from './components/GapSection';
 import HowItWorks from './components/HowItWorks';
 import MiddleCTA from './components/MiddleCTA';
-import WhatQualifiedMeans from './components/WhatQualifiedMeans';
 import WhoItsFor from './components/WhoItsFor';
 import About from './components/About';
 import FinalCTA from './components/FinalCTA';
@@ -45,28 +45,28 @@ export default function App() {
         {/* 1. Hero Section */}
         <Hero />
 
-        {/* 2. What I Do / Services */}
+        {/* 2. Qualified Appointment Means — Placed immediately after Hero */}
+        <QualifiedAppointmentMeans />
+
+        {/* 3. What I Do / Services */}
         <Services />
 
-        {/* 3. The Gap */}
+        {/* 4. The Gap */}
         <GapSection />
 
-        {/* 4. Process */}
+        {/* 5. Process */}
         <HowItWorks />
 
-        {/* 5. Middle CTA: Calendly + Instagram */}
+        {/* 6. Middle CTA: Calendly + Instagram */}
         <MiddleCTA />
 
-        {/* 6. What Makes an Appointment Qualified? */}
-        <WhatQualifiedMeans />
-
-        {/* 7. Is This the Right Fit? */}
+        {/* 7. Who This Is For */}
         <WhoItsFor />
 
-        {/* 7. About Me */}
+        {/* 8. About Me */}
         <About />
 
-        {/* 8. Final Call to Action */}
+        {/* 9. Final Call to Action */}
         <FinalCTA />
       </main>
 
