@@ -28,7 +28,8 @@ export default function Hero() {
         <div className="hero-content">
           {/* 1. Top Niche Label with Dark Dusty Blue Highlight Strip — Prominent & Readable */}
           <div className="hero-niche-strip">
-            FOR ESTABLISHED MED SPAS &amp; AESTHETIC CLINICS
+            <span className="niche-line">FOR ESTABLISHED MED SPAS</span>{' '}
+            <span className="niche-line">&amp; AESTHETIC CLINICS</span>
           </div>
 
           {/* 2. Main Headline: Bold Modern Sans-Serif with Champagne Accent */}
