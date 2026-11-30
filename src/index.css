@@ -99,7 +99,11 @@ p {
   font-weight: 400;
 }
 
-/* Container */
+/* Container & Scroll Offset */
+section[id], header[id], [id] {
+  scroll-margin-top: 80px;
+}
+
 .container {
   width: 100%;
   max-width: 1180px;

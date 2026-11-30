@@ -26,7 +26,7 @@ export default function Hero() {
 
       <div className="container hero-container">
         <div className="hero-content">
-          {/* 1. Top Niche Label with Dark Dusty Blue Highlight Strip */}
+          {/* 1. Top Niche Label with Dark Dusty Blue Highlight Strip — Prominent & Readable */}
           <div className="hero-niche-strip">
             FOR ESTABLISHED MED SPAS &amp; AESTHETIC CLINICS
           </div>
@@ -39,17 +39,17 @@ export default function Hero() {
             </span>
           </h1>
 
-          {/* 3. Appointment Promise in Champagne (#D9BFA3) */}
+          {/* 3. Appointment Promise — High Contrast, Generous Spacing, Prominently Visible */}
           <div className="hero-promise">
             10–15 Qualified Patient Appointments in 30 Days
           </div>
 
-          {/* 4. Strategic Positioning Statement — Prominent, Bold, Sophisticated */}
+          {/* 4. Strategic Positioning Statement — Prominent Typographic Headline (Not a Button) */}
           <p className="hero-positioning">
-            I fix the gap between inquiry and booking.
+            I fix the gap between <span className="hero-pos-accent">inquiry and booking.</span>
           </p>
 
-          {/* 5. Booking Button in Burgundy (#632B3A) */}
+          {/* 5. Booking Button in Burgundy (#632B3A) — The Single Primary CTA */}
           <div className="hero-cta-box">
             <a
               href={bookingUrl}

@@ -4,19 +4,19 @@
 
 .hero-section {
   position: relative;
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: calc(100vh - 65px);
+  min-height: calc(100dvh - 65px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6.8rem 1.25rem 3rem 1.25rem;
+  padding: 4.5rem 1.25rem 3.5rem 1.25rem;
   overflow: hidden;
   background-color: #170E13;
 }
 
 @media (min-width: 768px) {
   .hero-section {
-    padding: 7.8rem 2rem 3.5rem 2rem;
+    padding: 5.5rem 2rem 4.5rem 2rem;
   }
 }
 
@@ -45,7 +45,7 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(22, 13, 18, 0.52) 0%,
+    rgba(22, 13, 18, 0.54) 0%,
     rgba(18, 12, 16, 0.38) 35%,
     rgba(20, 13, 17, 0.46) 70%,
     rgba(16, 10, 13, 0.68) 100%
@@ -64,7 +64,7 @@
 .hero-content {
   position: relative;
   width: 100%;
-  max-width: 860px;
+  max-width: 880px;
   margin: 0 auto;
   text-align: center;
   display: flex;
@@ -72,46 +72,50 @@
   align-items: center;
 }
 
-/* 1. Top Niche Label with Dark Dusty Blue Highlight Strip — Fits Neatly In 1 Line */
+/* 1. Top Niche Label with Dark Dusty Blue Highlight Strip — Clearly Readable & Prominent */
 .hero-niche-strip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-block;
   background-color: #38536F; /* Dark Dusty Blue background highlight strip */
   color: #F6F0E7; /* Readable Warm Ivory */
   font-family: var(--font-sans);
-  font-size: clamp(0.62rem, 1.35vw, 0.78rem);
+  font-size: clamp(0.74rem, 1.6vw, 0.88rem); /* Readable, prominent size */
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  padding: 0.38rem 1rem;
+  padding: 0.45rem 1.25rem;
   border-radius: 6px;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.35rem;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   line-height: 1.35;
-  white-space: nowrap; /* Complete text fits neatly on one line without leaving CLINICS alone */
-  max-width: 96vw;
+  max-width: 95vw;
   box-sizing: border-box;
+  text-align: center;
 }
 
 /* 2. Main Headline — Bold Modern Sans-Serif */
 .hero-headline {
   font-family: var(--font-sans);
-  font-size: clamp(1.65rem, 4vw, 3.45rem);
+  font-size: clamp(2rem, 4.4vw, 3.45rem);
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.18;
   color: #F6F0E7; /* Warm Ivory */
   letter-spacing: -0.02em;
   max-width: 820px;
-  margin: 0 0 1.05rem 0;
+  margin: 0 0 1.15rem 0;
   word-break: normal;
   overflow-wrap: break-word;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
 }
 
-/* Break Into Natural Clean Lines */
+/* Desktop: Balanced Two Lines */
 .hero-headline-line {
-  display: block;
+  display: inline;
+}
+
+@media (min-width: 768px) {
+  .hero-headline-line {
+    display: block;
+  }
 }
 
 /* Champagne Highlight for Main Headline Hook */
@@ -119,36 +123,39 @@
   color: #D9BFA3; /* Champagne */
 }
 
-/* 3. Appointment Promise — Champagne (#D9BFA3) */
+/* 3. Appointment Promise — High Contrast, Clear Spacing, Visible */
 .hero-promise {
   font-family: var(--font-sans);
-  font-size: clamp(0.98rem, 2vw, 1.25rem);
-  font-weight: 600;
-  color: #D9BFA3; /* Champagne */
+  font-size: clamp(1.12rem, 2.3vw, 1.35rem);
+  font-weight: 700;
+  color: #EBD6C1; /* Warm Champagne */
   line-height: 1.4;
-  letter-spacing: 0.01em;
-  margin-bottom: 1.15rem;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  letter-spacing: 0.015em;
+  margin: 0.25rem 0 1.25rem 0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
 }
 
-/* 4. Strategic Positioning Statement — Prominent, Bold, Highly Noticeable Accent */
+/* 4. Strategic Positioning Statement — Prominent Pure Typography (NOT a Button/CTA) */
 .hero-positioning {
   font-family: var(--font-sans);
-  font-size: clamp(1.05rem, 2.2vw, 1.42rem);
+  font-size: clamp(1.18rem, 2.5vw, 1.48rem);
   font-weight: 700;
-  color: #FFF2E3; /* High-contrast Warm Champagne */
-  letter-spacing: -0.01em;
-  line-height: 1.4;
-  max-width: 90vw;
-  margin: 0 0 2rem 0;
-  padding: 0.45rem 1.25rem;
-  background: rgba(99, 43, 58, 0.42); /* Sophisticated Burgundy glass tint */
-  border: 1.5px solid rgba(217, 191, 163, 0.45); /* Elegant Champagne border */
-  border-radius: 9999px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
-  display: inline-block;
-  box-sizing: border-box;
+  color: #F6F0E7; /* Crisp Warm Ivory */
+  letter-spacing: -0.015em;
+  line-height: 1.45;
+  max-width: 680px;
+  margin: 0 0 2.25rem 0;
+  padding: 0;
+  background: transparent; /* No button background */
+  border: none; /* No button border */
+  box-shadow: none; /* No button shadow */
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+  display: block;
+}
+
+.hero-pos-accent {
+  color: #A3B8CC; /* Dusty Blue highlight */
+  font-weight: 800;
 }
 
 /* 5. Booking Button — Burgundy (#632B3A), Warm Ivory Text, Rounded Pill */
@@ -162,14 +169,14 @@
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.9rem 2.65rem;
+  padding: 0.92rem 2.65rem;
   font-family: var(--font-sans);
   font-size: 1.02rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: #F6F0E7; /* Warm Ivory */
   background-color: #632B3A; /* Burgundy */
-  border: 1.5px solid rgba(217, 191, 163, 0.45); /* Champagne Border Accent */
+  border: 1.5px solid rgba(217, 191, 163, 0.5); /* Champagne Border Accent */
   border-radius: 9999px;
   box-shadow: 
     0 8px 24px rgba(99, 43, 58, 0.35),
@@ -202,38 +209,36 @@
 
 @media (max-width: 480px) {
   .hero-section {
-    padding: 7.5rem 0.85rem 2.5rem 0.85rem;
+    padding: 3.5rem 0.85rem 2.5rem 0.85rem;
   }
 
   .hero-niche-strip {
-    font-size: 0.54rem;
-    letter-spacing: 0.02em;
-    padding: 0.3rem 0.55rem;
-    max-width: 100%;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    padding: 0.4rem 0.95rem;
+    line-height: 1.35;
   }
 
   .hero-headline {
-    font-size: 1.48rem;
-    line-height: 1.2;
+    font-size: 1.62rem;
+    line-height: 1.22;
   }
 
   .hero-promise {
-    font-size: 0.95rem;
+    font-size: 1.05rem;
+    margin: 0.2rem 0 1.1rem 0;
   }
 
   .hero-positioning {
-    font-size: 0.92rem;
-    padding: 0.4rem 0.85rem;
-    margin-bottom: 1.5rem;
-    line-height: 1.35;
+    font-size: 1.05rem;
+    margin-bottom: 1.85rem;
+    line-height: 1.4;
   }
 
   .hero-booking-btn {
     width: 100%;
     max-width: 280px;
     justify-content: center;
-    padding: 0.85rem 1.5rem;
+    padding: 0.85rem 1.6rem;
   }
 }
-
-
