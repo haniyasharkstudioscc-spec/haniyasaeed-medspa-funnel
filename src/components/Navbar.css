@@ -1,27 +1,30 @@
 /* ==========================================================================
-   Header & Navigation — Clean Sticky Navigation (Mobile & Desktop)
+   Header & Navigation — Transparent at Top, Subtle Glass on Scroll
    ========================================================================== */
 
 .navbar {
-  position: sticky;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
   width: 100%;
   z-index: 1000;
-  background-color: #F8F3ED; /* Seamless Warm Ivory */
+  background-color: transparent; /* Transparent at top — blends into Hero */
   border: none !important;
   border-bottom: none !important;
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.04);
-  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: none;
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* Subtle, light background when scrolled away from Hero */
 .navbar-scrolled {
-  background-color: #FAF5F0;
+  background-color: rgba(250, 246, 240, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 4px 20px rgba(99, 43, 58, 0.08);
 }
 
-/* Navbar Inner Container — Full Width, Perfectly Centered, No Separate Pill Box */
+/* Navbar Inner Container — Full Width, Clean Layout, No Separate Pill Box */
 .navbar-container {
   display: flex;
   align-items: center;
@@ -29,7 +32,7 @@
   width: 100%;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 0.8rem 1.25rem;
+  padding: 0.85rem 1.25rem;
   background: transparent;
   border: none;
   box-shadow: none;
@@ -37,7 +40,7 @@
 
 @media (min-width: 768px) {
   .navbar-container {
-    padding: 0.95rem 2rem;
+    padding: 1.05rem 2rem;
   }
 }
 
@@ -47,12 +50,13 @@
   font-size: clamp(1.18rem, 3.2vw, 1.38rem);
   font-weight: 800;
   letter-spacing: -0.015em;
-  color: #632B3A; /* Natural Burgundy typography */
+  color: #F6F0E7; /* Warm Ivory over dark hero background */
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
   text-decoration: none;
-  transition: opacity 0.2s ease;
+  transition: color 0.3s ease, opacity 0.2s ease, text-shadow 0.3s ease;
   line-height: 1;
   z-index: 1002;
   white-space: nowrap;
@@ -61,7 +65,14 @@
 }
 
 .navbar-brand:hover {
-  opacity: 0.82;
+  opacity: 0.88;
+}
+
+/* When scrolled or menu active, brand turns to Rich Burgundy */
+.navbar-scrolled .navbar-brand,
+.navbar.mobile-menu-active .navbar-brand {
+  color: #632B3A;
+  text-shadow: none;
 }
 
 /* Desktop Navigation (Hidden on Mobile) */
@@ -81,14 +92,25 @@
   font-family: var(--font-sans);
   font-size: 0.92rem;
   font-weight: 600;
-  color: #381A22; /* Dark Plum / Neutral */
+  color: rgba(246, 240, 231, 0.92); /* Crisp Ivory over dark hero */
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
   padding: 0.35rem 0;
   letter-spacing: 0.01em;
 }
 
 .nav-link:hover {
+  color: #D9BFA3; /* Champagne on hover */
+}
+
+/* Scrolled Nav Links */
+.navbar-scrolled .nav-link {
+  color: #381A22; /* Neutral dark plum */
+  text-shadow: none;
+}
+
+.navbar-scrolled .nav-link:hover {
   color: #632B3A; /* Rich Burgundy on hover */
 }
 
@@ -129,7 +151,7 @@
   color: #FFFFFF;
 }
 
-/* Mobile Hamburger Toggle — Natural Burgundy Icon */
+/* Mobile Hamburger Toggle — Adapts for Contrast */
 .navbar-mobile-toggle {
   display: flex;
   align-items: center;
@@ -139,8 +161,13 @@
   cursor: pointer;
   padding: 0.4rem;
   z-index: 1002;
-  color: #632B3A; /* Burgundy */
-  transition: opacity 0.2s ease;
+  color: #F6F0E7; /* Crisp Ivory over dark hero */
+  transition: color 0.25s ease, opacity 0.2s ease;
+}
+
+.navbar-scrolled .navbar-mobile-toggle,
+.navbar.mobile-menu-active .navbar-mobile-toggle {
+  color: #632B3A; /* Rich Burgundy on scroll / menu open */
 }
 
 .navbar-mobile-toggle:hover {

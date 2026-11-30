@@ -10,7 +10,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 15) {
+      if (window.scrollY > 25) {
         setIsScrolled(true);
       } else {
         setIsScrolled(false);
@@ -37,7 +37,7 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className={`navbar ${isScrolled ? 'navbar-scrolled' : ''}`}>
+      <nav className={`navbar ${isScrolled ? 'navbar-scrolled' : ''} ${mobileMenuOpen ? 'mobile-menu-active' : ''}`}>
         <div className="navbar-container">
           {/* Brand Identity on the Left - Blends Naturally with Navbar Background */}
           <a href="#hero" className="navbar-brand" onClick={closeMobileMenu} aria-label="Home">

@@ -5,6 +5,7 @@ import Services from './components/Services';
 import GapSection from './components/GapSection';
 import HowItWorks from './components/HowItWorks';
 import MiddleCTA from './components/MiddleCTA';
+import WhatQualifiedMeans from './components/WhatQualifiedMeans';
 import WhoItsFor from './components/WhoItsFor';
 import About from './components/About';
 import FinalCTA from './components/FinalCTA';
@@ -25,6 +26,15 @@ import Footer from './components/Footer';
  * 10. Footer — Clean Instagram-only social footer
  */
 export default function App() {
+  React.useEffect(() => {
+    if (window.location.hash) {
+      const target = document.querySelector(window.location.hash);
+      if (target) {
+        target.scrollIntoView({ behavior: 'instant' });
+      }
+    }
+  }, []);
+
   return (
     <div className="funnel-app-root">
       {/* Navigation */}
@@ -47,7 +57,10 @@ export default function App() {
         {/* 5. Middle CTA: Calendly + Instagram */}
         <MiddleCTA />
 
-        {/* 6. Is This the Right Fit? */}
+        {/* 6. What Makes an Appointment Qualified? */}
+        <WhatQualifiedMeans />
+
+        {/* 7. Is This the Right Fit? */}
         <WhoItsFor />
 
         {/* 7. About Me */}
